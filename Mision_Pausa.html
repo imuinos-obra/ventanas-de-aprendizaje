@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Misión pausa</title>
+<style>
+:root{--ink:#243443;--cream:#fffaf0;--blue:#ddecf8;--line:#35475a;--green:#def0df;--amber:#fce5a4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#eee9dd;font:1rem/1.45 ui-rounded,"Trebuchet MS",system-ui,sans-serif}main{width:min(94%,780px);margin:clamp(12px,4vw,36px) auto 28px}.hero{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#d9eedf;padding:clamp(12px,4vw,24px);border:2px solid var(--line);border-radius:24px}.hero h1{margin:0;font-size:clamp(2rem,7vw,3.8rem);line-height:1}.hero p{margin:8px 0 0;font-weight:650}.hero svg{width:clamp(74px,20vw,135px);height:auto}.card{background:var(--cream);border:2px solid var(--line);border-radius:23px;margin-top:14px;padding:clamp(13px,3vw,25px);box-shadow:5px 5px #cdc4b9}h2{font-size:clamp(1.35rem,4vw,1.9rem);line-height:1.15;margin:6px 0 10px}p{margin:6px 0 12px}.row{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:11px}button{font:inherit;font-weight:800;color:inherit;min-height:44px;background:white;border:2px solid var(--line);padding:8px 12px;border-radius:13px;cursor:pointer}button:enabled:hover{filter:brightness(.95)}button:enabled:active{transform:translateY(2px)}button:disabled{opacity:.64;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid #006ea0;outline-offset:3px}.route{min-height:88px;text-align:left;background:var(--blue)}.route:nth-child(2){background:#efdef4}.route strong{display:block;font-size:1.14rem}.route small{display:block;font-weight:600;line-height:1.25;margin-top:4px}.tiny{font-weight:770;font-size:.86rem}.home{background:none}.stim{display:grid;place-items:center;min-height:108px;padding:8px;background:#e8eef4;border-radius:17px;margin:9px 0}.stim svg{width:clamp(76px,15vh,112px);height:auto}.signal{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;min-height:56px;background:var(--amber);font-size:1.28rem;font-weight:850}.signal.ready{background:var(--green)}.signal svg,.feedback svg{width:39px;height:39px;flex-shrink:0}.pick{display:grid;place-items:center;gap:2px;min-height:75px;background:var(--blue);font-size:1rem}.pick svg{width:49px;height:49px}.pick.pass{background:#ece2f3}.next{background:var(--amber)}.feedback:not(:empty){display:flex;align-items:center;gap:8px;padding:8px 10px;margin-top:10px;background:#fff0c8;border-radius:12px;font-weight:720}.feedback.good{color:#145734;background:#ddf0e2}.feedback.good svg{width:53px;height:53px}.after{display:flex;justify-content:flex-end;margin-top:9px}.after:empty{display:none}.example{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin:13px 0}.example div{display:flex;align-items:center;gap:7px}.example svg{width:53px;height:53px}.guide{margin-top:19px;border-top:1px solid #b5c3c4;padding-top:10px}.guide summary{font-weight:780;cursor:pointer}.guide li{margin:.35em 0}.rule{margin:8px 0 0;font-size:.88rem;color:#364f5d}.completed{padding:9px;background:var(--green);border-radius:15px}.stat{margin:7px 0}.introinfo{max-width:62ch}.actions .next{min-height:65px}@media(max-width:420px){.hero p{font-size:.92rem}.route{padding:9px}.route strong{font-size:1.02rem}}
+</style></head>
+<body><main><nav style="margin-bottom:12px"><a href="control_inhibitorio.html" style="display:inline-block;color:var(--ink);text-decoration:none;background:white;border:2px solid var(--line);border-radius:13px;padding:8px 12px;font-weight:800">← Volver a la libreta</a></nav><header class="hero"><div><h1>Misión pausa</h1><p>Mira · Espera · Decide</p></div><svg viewBox="0 0 122 95" role="img" aria-label="Dos señales de pausa y avance"><rect x="7" y="12" width="56" height="73" rx="19" fill="#f3d288" stroke="#35475a" stroke-width="3"/><path d="M27 37v21m16-21v21" stroke="#35475a" stroke-width="7" stroke-linecap="round"/><circle cx="87" cy="48" r="28" fill="#80b991" stroke="#35475a" stroke-width="3"/><path d="m81 36 17 12-17 12z" fill="#fffdf4"/><path d="M79 11l4-7m16 13 8-4M81 86l3 6" fill="none" stroke="#35475a" stroke-width="2.5" stroke-linecap="round"/></svg></header><section class="card" id="app"></section><noscript>Activa JavaScript para jugar.</noscript></main>
+<script>
+const app=document.getElementById('app');
+const icon=(name)=>'<svg viewBox="0 0 80 80" aria-hidden="true" focusable="false">'+icons[name]+'</svg>';
+const star='M40 8l9 20 22 3-16 15 4 22-19-11-19 11 4-22L9 31l22-3z';
+const icons={
+stop:'<circle cx="40" cy="40" r="35" fill="#ffe49e" stroke="#74582d" stroke-width="3"/><path d="M29 27v25m22-25v25" stroke="#6b4c23" stroke-width="8" stroke-linecap="round"/>',
+go:'<circle cx="40" cy="40" r="35" fill="#237049"/><path d="m32 23 24 17-24 17z" fill="#fff"/>',
+tick:'<circle cx="40" cy="40" r="35" fill="#217447"/><path d="m22 40 12 12 25-26" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>',
+arrow:'<path d="M13 40h49M43 22l20 18-20 18" fill="none" stroke="#534574" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
+star:'<path d="'+star+'" fill="#ffcc63" stroke="#524333" stroke-width="3.5" stroke-linejoin="round"/>',
+stripe:'<path d="'+star+'" fill="#c6a9dc" stroke="#59446f" stroke-width="3.5" stroke-linejoin="round"/><path d="M31 38h18m-15 9h12" fill="none" stroke="#59446f" stroke-width="3" stroke-linecap="round"/>',
+moon:'<path d="M54 10a30 30 0 1 0 17 41A32 32 0 0 1 54 10z" fill="#afc7e5" stroke="#364b67" stroke-width="3.5" stroke-linejoin="round"/>',
+leaf:'<path d="M23 56Q11 18 67 11q5 54-39 49m-9 10 34-41" fill="#8fc59e" stroke="#305747" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
+kite:'<path d="M41 8 68 35 41 59 13 35z" fill="#ea9d9e" stroke="#66495d" stroke-width="3.5" stroke-linejoin="round"/><path d="M41 8v51q-10 3-3 10t-5 8M13 35h55" fill="none" stroke="#66495d" stroke-width="3" stroke-linecap="round"/>',
+cup:'<path d="M20 24h39v23q0 17-18 17T20 47z" fill="#b9a2d8" stroke="#4d4569" stroke-width="3.5"/><path d="M59 29h7q14 1 8 13-4 9-16 7M14 68h53" fill="none" stroke="#4d4569" stroke-width="3.5" stroke-linecap="round"/>'
+};
+const names={star:'estrella lisa',stripe:'estrella con rayas',moon:'luna',leaf:'hoja',kite:'cometa',cup:'taza'};
+const waitTrials=[
+ ['leaf','kite',0,1500],['moon','cup',1,1850],['kite','leaf',1,1710],['cup','moon',0,2130],['moon','leaf',0,1630],['leaf','cup',1,2000],['kite','moon',0,1840],['cup','kite',1,2200]
+];
+const goTrials=['star','star','star','stripe','star','moon','star','stripe','star','leaf'];
+const titles=['Espera la señal','Solo la estrella lisa'];
+let mode=0,index=0,timer=null,ready=false,locked=false,early=false,miss=false,stats={};
+function stopTimer(){clearTimeout(timer);timer=null;}
+function set(html){stopTimer();app.innerHTML=html;const h=app.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});}
+function button(cmd,label,extra=''){return '<button type="button" data-do="'+cmd+'" '+extra+'>'+label+'</button>';}
+const guide='<details class="guide"><summary>Para ti, que acompañas el juego</summary><ul><li>Mejor por turnos, con el mismo ejemplo para las dos. Antes de empezar, ensayad cómo dejar las manos quietas hasta la señal.</li><li>Refuerza la estrategia: «Has esperado, has mirado la pista y luego has decidido».</li><li>En la segunda misión, ante una figura que no toca, que retire la mano de la estrella y pulse la flecha para pasar.</li><li>Si te interesa registrar progreso, anota por separado si esperó, si acertó a la primera y si necesitó una indicación tuya. Las observaciones del juego no son una evaluación diagnóstica.</li></ul></details>';
+function menu(){set('<h2>Elige tu misión</h2><p>No gana quien va más rápido. Lo importante es mirar antes de tocar.</p><div class="actions">'+button('intro','<strong>1. Espera la señal</strong><small>Busca el dibujo igual, pero espera al «YA».</small>','class="route" data-i="0"')+button('intro','<strong>2. Solo la estrella lisa</strong><small>Revisa si toca pulsar o dejar pasar.</small>','class="route" data-i="1"')+'</div>'+guide);}
+function intro(m){mode=m;set('<h2>'+titles[m]+'</h2>'+(m===0?'<p class="introinfo">Busca el dibujo igual. No lo pulses hasta que aparezca el triángulo verde.</p><div class="example"><div>'+icon('stop')+' ESPERA</div><div>'+icon('go')+' YA</div></div>':'<p class="introinfo">Pulsa la estrella solo si el dibujo de arriba es una estrella lisa. Si es otro dibujo o una estrella con rayas, pulsa la flecha para pasar.</p><div class="example"><div>'+icon('star')+' Sí pulso</div><div>'+icon('stripe')+icon('arrow')+' Dejo pasar</div></div>')+'<div class="actions">'+button('menu','← Volver')+button('start','Empezar →','class="next"')+'</div>');}
+function start(){index=0;stats={early:0,correct:0,held:0};trial();}
+function trial(){
+ const total=mode===0?waitTrials.length:goTrials.length;
+ locked=false;early=false;miss=false;ready=mode===1;
+ let body='';
+ if(mode===0){
+  const [a,b,pos]=waitTrials[index];
+  body='<h2>Busca el dibujo igual</h2><div class="stim" role="img" aria-label="Dibujo: '+names[pos===0?a:b]+'">'+icon(pos===0?a:b)+'</div><div class="signal" id="signal" role="status">'+icon('stop')+' ESPERA</div><div class="actions">'+[a,b].map((k,i)=>button('respond',icon(k),'data-i="'+i+'" class="pick" aria-label="'+names[k]+'"')).join('')+'</div>';
+ }else{
+  const k=goTrials[index];
+  body='<h2>¿Es una estrella lisa?</h2><div class="stim" role="img" aria-label="Dibujo: '+names[k]+'">'+icon(k)+'</div><div class="actions">'+button('respond',icon('star')+' Pulso','data-i="0" class="pick"')+button('respond',icon('arrow')+' Paso','data-i="1" class="pick pass"')+'</div>';
+ }
+ set('<div class="row"><span class="tiny">'+titles[mode]+' · '+(index+1)+' de '+total+'</span>'+button('menu','⌂ Inicio','class="home"')+'</div>'+body+'<div class="feedback" aria-live="polite"></div><div class="after"></div>');
+ if(mode===0)timer=setTimeout(()=>{ready=true;const el=app.querySelector('#signal');el.className='signal ready';el.innerHTML=icon('go')+' YA';const f=app.querySelector('.feedback');if(early){f.className='feedback';f.textContent='';}},waitTrials[index][3]);
+}
+function say(text,kind){const f=app.querySelector('.feedback');f.className='feedback '+kind;f.innerHTML=(kind==='good'?icon('tick'):icon('stop'))+'<span>'+text+'</span>';}
+function respond(i){
+ if(locked)return;
+ if(!ready){if(!early)stats.early++;early=true;say('Todavía no: espera al triángulo verde.','hint');return;}
+ const goal=mode===0?waitTrials[index][2]:goTrials[index]==='star'?0:1;
+ if(i!==goal){miss=true;say(mode===0?'Mira el dibujo de arriba y vuelve a elegir.':goal===0?'Mira: esta estrella no tiene rayas. Aquí sí puedes pulsar.':'Para un momento. No es la estrella lisa: deja pasar.','hint');return;}
+ locked=true;if(!miss)stats.correct++;if(mode===1&&goal===1&&!miss)stats.held++;
+ app.querySelectorAll('.pick').forEach(b=>b.disabled=true);
+ say(mode===0?(early?'¡Lo comprobaste antes de elegir!':'¡Has esperado y encontrado el dibujo!'):(goal===1?'¡Bien! Has dejado pasar ese dibujo.':'¡Encontraste la estrella lisa!'),'good');
+ const f=app.querySelector('.after');f.innerHTML=button('next','Siguiente →','class="next"');f.querySelector('button').focus();
+}
+function done(){
+ const total=mode===0?waitTrials.length:goTrials.length;
+ set('<h2>¡Misión completada!</h2><p class="completed">Has practicado mirar antes de responder.</p><div class="actions">'+button('start','↻ Repetir')+(mode===0?button('intro','Ir a la misión 2 →','class="next" data-i="1"'):button('menu','⌂ Volver al inicio','class="next"'))+'</div><details class="guide"><summary>Observaciones de esta ronda</summary><p class="stat">Decisiones correctas al primer intento '+(mode===0?'después de la señal':'')+': '+stats.correct+' de '+total+'.</p><p class="stat">'+(mode===0?'Tarjetas en las que tocó antes del «YA»: '+stats.early+' de '+total+'.':'Figuras que dejó pasar sin pulsar antes la estrella: '+stats.held+' de '+goTrials.filter(k=>k!=='star').length+'.')+'</p><p>Un intento antes de la señal se cuenta aparte del acierto al elegir. No se guarda ningún dato al cerrar el juego.</p></details>');
+}
+app.addEventListener('click',e=>{const b=e.target.closest('button[data-do]');if(!b||b.disabled)return;switch(b.dataset.do){case 'menu':menu();break;case 'intro':intro(Number(b.dataset.i));break;case 'start':start();break;case 'respond':respond(Number(b.dataset.i));break;case 'next':if(!locked)return;if(++index<(mode===0?waitTrials.length:goTrials.length))trial();else done();break;}});
+menu();
+</script></body></html>
