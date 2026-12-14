@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#263b51"><title>La imprenta de la B y la V</title>
+<style>
+*{box-sizing:border-box} :root{font-family:system-ui,sans-serif;background:#f7f3e9;color:#233649;--blue:#263b51;--mint:#dcece3;--paper:#fffdf7;--pink:#f5ded9;--yellow:#f4dfaa}body{margin:0}.wrap{max-width:950px;margin:auto;padding:18px clamp(13px,4vw,36px) 25px}.mast{display:flex;align-items:center;justify-content:space-between;font-size:.83rem;margin:0 1px 9px;color:#42505d;gap:12px}.mast strong,.label{letter-spacing:.11em;text-transform:uppercase;font-size:.73rem;font-weight:840}.hero{background:var(--blue);color:#fffaf0;border-radius:20px;display:grid;grid-template-columns:1fr auto;align-items:center;padding:clamp(16px,3vw,26px);gap:10px;overflow:hidden}.hero .label{color:#f3dfab}.hero h1{font-family:Georgia,serif;font-size:clamp(1.7rem,5vw,3rem);margin:.12em 0;letter-spacing:-.04em}.hero p{margin:4px 0;font-size:.93rem}.tiles{display:flex;gap:9px;padding:8px}.tiles span{width:clamp(39px,8vw,66px);height:clamp(47px,9vw,76px);display:grid;place-items:center;border:1px solid #fff9;border-radius:9px;box-shadow:0 5px 0 #161e2e88;transform:rotate(-8deg);color:#382e35;background:#f3d170;font:bold clamp(2rem,4vw,3.8rem) Georgia,serif}.tiles span+span{background:#a9cabb;transform:rotate(8deg)} nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.tab{padding:10px 6px;min-height:45px;font-size:.92em;line-height:1.15;box-shadow:none}.tab[aria-current]{background:var(--blue);color:white;border-color:var(--blue)}.tab .n{font-weight:860;margin-right:3px}.panel{background:var(--paper);border:1px solid #e8dfce;border-radius:20px;padding:clamp(14px,3vw,25px);box-shadow:0 10px 24px #4338180a}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.head h2{margin:.16em 0;font-family:Georgia,serif;font-size:clamp(1.35rem,4vw,2rem);line-height:1.12}.count{background:#e8eee8;color:#31584e;min-width:52px;text-align:center;border-radius:18px;padding:6px 9px;font-weight:800;font-variant-numeric:tabular-nums}.instructions{color:#455666;margin:7px 0 11px;line-height:1.42}.progress{height:6px;border-radius:12px;background:#edf0e9;overflow:hidden;margin:5px 0 13px}.progress span{display:block;height:100%;background:#608e7e;border-radius:12px}.surface{background:#f8f0db;border-radius:15px;min-height:92px;padding:12px clamp(10px,4vw,30px);display:grid;place-items:center;text-align:center;gap:3px}.surface.scene{min-height:118px;background:linear-gradient(160deg,#e7f2eb,#f8edd4)}.mark{font-size:clamp(2.6rem,8vw,4.2rem);line-height:1}.line{margin:2px 0;font-weight:790;font-size:clamp(1.25rem,3.6vw,2rem);line-height:1.35}.word .line{font-size:clamp(1.85rem,6vw,3rem);letter-spacing:.045em}.hole{color:#7d4a19;display:inline-block;min-width:.68em;border-bottom:.12em solid #996a38;line-height:1.1;margin:0 .06em}.hole.full{color:#185343;border-color:#528674}.cue{display:inline-block;background:#fffcf3;color:#4e4a3e;border:1px solid #e0d1ab;border-radius:12px;padding:3px 9px;margin-top:3px}.response{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px 0 3px}.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 0}.choice{width:clamp(62px,13vw,94px);font:800 clamp(1.65rem,5vw,2.4rem) Georgia,serif}.choice[aria-pressed=true]{background:var(--mint);outline:2px solid #2e6856;outline-offset:-3px}input{font:800 1.35rem system-ui;min-height:48px;width:min(100%,290px);border:2px solid #8da49e;border-radius:12px;padding:8px 12px;color:#233649;background:#fff}button{font:750 1rem system-ui;color:#20384e;border:1px solid #bfccd0;border-radius:11px;background:#fff;cursor:pointer;min-height:44px;padding:8px 14px;box-shadow:0 2px 0 #1b385424}button:hover:not(:disabled){filter:brightness(.96)}button.primary{background:var(--blue);border-color:var(--blue);color:white}button.quiet{box-shadow:none;background:transparent}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a34a08;outline-offset:3px}.feedback:not(:empty){border-radius:11px;padding:9px 13px;margin:10px 0 0;line-height:1.4;background:#f3eee1;color:#424839}.feedback.good{background:#e2f1e7;color:#195641}.feedback.retry{background:#faeadf;color:#6b391c}.feedback strong{margin-right:5px}.summary h2{font-family:Georgia,serif;margin-top:5px}.summary .actions{justify-content:flex-start}.reviewlist{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}.reviewlist li{background:#f3ead4;border-radius:9px;padding:5px 8px}.note{font-size:.87rem;color:#4d5e66;margin:13px 0 0}.subtle{text-align:center}.reset{margin-left:auto}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:540px){.hero .label{font-size:.66rem}.hero p{font-size:.83rem}.mast .subtle{display:none}.tab{font-size:.79rem}.tiles{gap:4px;padding-right:2px}.wrap{padding-top:11px}}@media(prefers-reduced-motion:no-preference){.new{animation:appear .24s ease-out}@keyframes appear{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}}
+</style></head>
+<body><main class="wrap"><div class="mast"><strong>Ventanas de aprendizaje · Ortografía</strong><span class="subtle">Sin cronómetro</span></div>
+<header class="hero"><div><div class="label">Taller de palabras</div><h1>La imprenta de la B y la V</h1><p>Elige la letra, lee con calma y termina escribiendo.</p></div><div class="tiles" aria-hidden="true"><span>B</span><span>V</span></div></header>
+<nav id="tabs" aria-label="Niveles"></nav><section id="stage" tabindex="-1" aria-label="Juego"></section><div class="sr" id="live" role="status" aria-live="polite"></div></main>
+<script>
+'use strict';
+const data=[{"title":"En la mesa de palabras","caption":"Mira y elige","method":"Completa la palabra con B o V. El dibujo te ayuda a saber qué palabra es.","cards":[["Embarcación de vela","_arco","barco","⛵","Barco y barquito se escriben con b."],["Masa blanca en el cielo","nu_e","nube","☁️","Nube y nuboso se escriben con b."],["Animal de granja que da leche","_aca","vaca","🐄","El animal se escribe vaca, con v."],["Recipiente para beber","_aso","vaso","🥛","Vaso y vasito se escriben con v."],["Aeronave con alas","a_ión","avión","✈️","Avión y avioneta se escriben con v."],["Animal parecido a un perro salvaje","lo_o","lobo","🐺","Lobo y lobezno se escriben con b."],["Calzado que cubre el tobillo","_ota","bota","🥾","El calzado se escribe bota, con b."],["Objeto que abre la cerradura","lla_e","llave","🔑","Llave y llavero se escriben con v."]]},{"title":"Pistas dentro de la frase","caption":"Lee y completa","method":"Lee la frase entera y completa la palabra. No todas las frases siguen la misma regla.","cards":[["Todas las tardes Lucía canta_a en el coro.","canta_a","cantaba","","Las formas como cantaba, jugaba y saltaba llevan b en -aba."],["Antes, Diego escri_ía a su prima todas las semanas.","escri_ía","escribía","","Escribía conserva la b de escribir."],["Durante el _iaje vimos un faro.","_iaje","viaje","","Viaje se escribe con v, igual que viajar."],["Ayer tu_ieron que esperar al autobús.","tu_ieron","tuvieron","","Tuvieron y tuvo llevan v, aunque tener no la lleve."],["Nora lle_aba una mochila azul.","lle_aba","llevaba","","Aquí falta la v de llevar. La terminación -aba ya lleva su b."],["Voy a su_ir al primer piso.","su_ir","subir","","Subir, subía y subida se escriben con b."],["Por favor, de_uelve el libro a su sitio.","de_uelve","devuelve","","Devuelve lleva v, como devolver y volver."],["Él i_a andando al colegio.","i_a","iba","","Las formas iba, ibas e íbamos llevan b."]]},{"title":"Palabras que suenan igual","caption":"Deduce y escribe","method":"Lee la frase y escribe la palabra entera. La pista te indica cómo suena; el significado te dice si va con B o con V.","cards":[["Ayer Mara ___ mucha suerte.","tu□o","tuvo","","Tuvo, con v, es una forma del verbo tener."],["Antes de tirar a canasta, Pablo hace ___ el balón.","□otar","botar","","Botar, con b, es hacer que el balón rebote."],["¿___ conmigo a la biblioteca?","□ienes","vienes","","Vienes, con v, es una forma del verbo venir."],["Desde arriba vimos un paisaje muy ___.","□ello","bello","","Bello, con b, quiere decir bonito."],["La casa y el coche son ___ de la familia.","□ienes","bienes","","Bienes, con b, son cosas que pertenecen a alguien."],["La clase va a ___ para elegir un nombre para la mascota.","□otar","votar","","Votar, con v, es elegir dando tu voto."],["Esa pelusilla fina de los brazos es el ___.","□ello","vello","","Vello, con v, es el pelo fino y corto."],["El agua pasa por un ___.","tu□o","tubo","","Tubo, con b, es la pieza hueca por donde puede pasar el agua."]]}];
+const tabs=document.getElementById('tabs'),stage=document.getElementById('stage'),live=document.getElementById('live');
+const states=data.map(()=>({idx:0,sel:'',guess:'',mode:'try',attempts:0,notes:[],summary:false,review:false,practice:[],feedback:'',style:''}));
+let L=0;
+const S=()=>states[L];
+const stack=()=>S().review?S().practice:data[L].cards;
+const current=()=>stack()[S().idx];
+const escape=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const norm=s=>s.trim().normalize('NFC').toLocaleLowerCase('es');
+function key(c){const at=c[1].indexOf('_');return at===-1?c[2]:c[2][at];}
+function line(c,s){
+ if(L===2)return escape(c[0]).replace('___',s.mode==='try'?'<span class="hole" aria-label="palabra que falta">&nbsp;</span>':'<span class="hole full">'+escape(c[2])+'</span>');
+ const masked=L===0?c[1]:c[0];
+ const letter=s.mode==='try'?s.sel:key(c);
+ return escape(masked).replace('_','<span class="hole '+(s.mode==='try'?'':'full')+'">'+(letter?escape(letter):'<span aria-label="letra que falta">&nbsp;</span>')+'</span>');
+}
+function btn(act,label,cls='',extra=''){return '<button type="button" class="'+cls+'" data-act="'+act+'" '+extra+'>'+label+'</button>';}
+function render(){
+ const s=S(),lev=data[L],list=stack(),card=current();
+ const n=s.idx+1,total=list.length;
+ tabs.innerHTML=data.map((level,i)=>btn('level','<span class="n">'+(i+1)+'.</span> '+level.caption,'tab','data-level="'+i+'"'+(L===i?' aria-current="step"':'')+(states[i].summary?' aria-label="'+level.caption+', terminado"':''))).join('');
+ if(s.summary){
+  const misses=s.notes.filter(x=>x.kind!=='first');
+  stage.innerHTML='<section class="panel summary new"><div class="label">'+(s.review?'Repaso completado':'Nivel '+(L+1)+' completado')+'</div><h2 tabindex="-1">'+(!s.review&&L===2?'¡Impresión terminada!':'¡Nivel completado!')+'</h2><p>'+((!s.review&&L===2)?'Leíste el contexto para elegir entre palabras que suenan igual.':'La imprenta ya tiene las palabras de esta ronda.')+'</p>'+
+  (!s.review&&misses.length?'<p>Palabras para volver a mirar:</p><ul class="reviewlist">'+misses.map(x=>'<li>'+escape(x.card[2])+'</li>').join('')+'</ul>':'')+
+  '<div class="actions">'+(L<2?btn('nextLevel','Ir al nivel '+(L+2),'primary'):btn('restart','Volver a jugar este nivel','primary'))+(!s.review&&misses.length?btn('review','Repasar solo esas palabras'):'')+((L<2)?btn('restart','Repetir nivel','quiet'):'')+'</div></section>';
+  return;
+ }
+ const status=s.mode==='try'?(s.style==='retry'?'Otra oportunidad: ':''):(s.mode==='done'?'✓ Correcto. ':'Solución: '+card[2]+'. ');
+ stage.innerHTML='<section class="panel"><div class="head"><div><div class="label">'+(s.review?'Repaso':'Nivel '+(L+1))+'</div><h2 tabindex="-1">'+lev.title+'</h2></div><span class="count" aria-label="Reto '+n+' de '+total+'">'+n+' / '+total+'</span></div><p class="instructions">'+lev.method+'</p>'+
+ '<div class="progress" aria-hidden="true"><span style="width:'+((s.idx+(s.mode==='try'?0:1))*100/total)+'%"></span></div>'+
+ '<div class="surface '+(L===0?'scene word':'')+'">'+(L===0?'<span class="mark" role="img" aria-label="'+escape(card[0])+'">'+card[3]+'</span>':'')+'<p class="line">'+line(card,s)+'</p>'+(L===2&&s.mode==='try'?'<span class="cue">Pista: <strong>'+escape(card[1])+'</strong></span>':'')+'</div>'+
+ '<form id="answer" novalidate><div class="response">'+(s.mode==='try'?(L<2?['b','v'].map(x=>btn('choose',x.toUpperCase(),'choice','data-letter="'+x+'" aria-pressed="'+(s.sel===x)+'"')).join(''):'<label class="sr" for="guess">Escribe la palabra entera</label><input id="guess" maxlength="24" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off" placeholder="Escribe la palabra" value="'+escape(s.guess)+'">'):'')+'</div>'+
+ (s.feedback?'<p class="feedback '+s.style+'"><strong>'+escape(status)+'</strong>'+escape(s.feedback)+'</p>':'')+
+ '<div class="actions">'+(s.mode==='try'?'<button type="submit" class="primary">Comprobar</button>'+(s.attempts>=2?btn('reveal','Ver la palabra','quiet'):''):btn('next',n===total?'Terminar nivel':'Siguiente reto','primary'))+'</div></form>'+
+ '<p class="note">'+(L===2?'No hay prisa: relee la frase antes de escribir.':'Pulsa B o V y luego «Comprobar».')+'</p></section>';
+}
+function setAnswer(input){
+ const s=S(),card=current(),expected=key(card);
+ if(s.mode!=='try')return;
+ if(!input){s.feedback=L===2?'Escribe la palabra entera.':'Elige B o V antes de comprobar.';s.style='';return;}
+ s.attempts++;
+ if(input===expected){
+  s.mode='done';s.feedback=card[4];s.style='good';
+  s.notes.push({card,kind:s.attempts===1?'first':'retry'});
+ }else{
+  s.feedback=L===2?(input.length===1?'Escribe la palabra completa, no solo la letra.':'Vuelve a leer la frase. ¿Qué significa aquí la palabra de la pista?'):(L===1?'Relee la palabra dentro de la frase y prueba la otra letra.':'Mira el dibujo y prueba la otra letra.');
+  s.style='retry';
+ }
+}
+function reveal(){
+ const s=S(),card=current();if(s.mode!=='try'||s.attempts<2)return;
+ s.mode='shown';s.feedback=card[4];s.style='';s.notes.push({card,kind:'shown'});
+}
+function advance(){
+ const s=S();if(s.mode==='try')return;
+ if(s.idx+1===stack().length){s.summary=true;return;}
+ s.idx++;clearCard(s);
+}
+function clearCard(s){Object.assign(s,{sel:'',guess:'',mode:'try',attempts:0,feedback:'',style:''});}
+function reset(newReview=false){
+ const s=S(),practice=newReview?s.notes.filter(x=>x.kind!=='first').map(x=>x.card):[];
+ clearCard(s);Object.assign(s,{idx:0,notes:[],summary:false,review:newReview,practice});
+}
+function focus(where){const el=stage.querySelector(where);(el||stage).focus({preventScroll:true});}
+document.addEventListener('input',e=>{if(e.target.id==='guess')S().guess=e.target.value;});
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='answer')return;
+ e.preventDefault();const s=S();if(s.mode!=='try')return;
+ setAnswer(L===2?norm(s.guess):s.sel);
+ render();live.textContent=S().feedback;
+ focus(S().mode==='try'?(L===2?'#guess':'.choice[aria-pressed="true"]'):'[data-act="next"]');
+ if(L===2&&S().mode==='try')stage.querySelector('#guess')?.select();
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-act]');if(!b)return;
+ const s=S(),a=b.dataset.act;
+ if(a==='choose'){
+  s.sel=b.dataset.letter;s.feedback='';s.style='';render();focus('.choice[aria-pressed="true"]');return;
+ }
+ if(a==='level')L=Number(b.dataset.level);
+ if(a==='nextLevel')L=Math.min(L+1,2);
+ if(a==='restart')reset();
+ if(a==='review')reset(true);
+ if(a==='reveal')reveal();
+ if(a==='next')advance();
+ render();
+ if(a==='reveal'){live.textContent='Solución: '+current()[2]+'. '+S().feedback;focus('[data-act="next"]');}
+ else focus(L===2&&!S().summary&&S().mode==='try'&&a==='next'?'#guess':'h2[tabindex]');
+});
+render();
+</script></body></html>
