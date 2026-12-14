@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La caja del trastero · Comprensión lectora</title>
+<style>
+:root{
+  --ink:#24242b; --paper:#fffdf8; --pink:#f8c9dc; --turq:#bfe9e6; --yellow:#f9e6a3;
+  --green:#cee8c8; --blue:#cfe4f8; --lilac:#ddd2f3; --rose:#e98bab; --teal:#4aa7a7;
+  --gold:#d8aa42; --line:#2e3440; --muted:#6b6d74;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f3eb;color:var(--ink);font-family:"Trebuchet MS","Comic Sans MS",system-ui,sans-serif;line-height:1.45}
+button,input,textarea{font:inherit}
+.app{max-width:980px;margin:0 auto;padding:18px}
+.hero{background:var(--paper);border:3px solid var(--line);border-radius:26px;padding:22px;box-shadow:6px 6px 0 #dccfb9;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:999px;opacity:.5;pointer-events:none}
+.hero:before{width:180px;height:180px;background:var(--yellow);right:-60px;top:-80px}.hero:after{width:140px;height:140px;background:var(--turq);left:-55px;bottom:-80px}
+h1{font-size:clamp(2rem,6vw,4.2rem);line-height:.95;margin:0 0 8px;font-weight:900;letter-spacing:.02em;transform:rotate(-1deg)}
+.subtitle{font-weight:800;color:#4b505b}
+.progress-wrap{display:flex;align-items:center;gap:12px;margin:18px 0 0;position:relative;z-index:2}
+.progress{height:14px;flex:1;background:#eee7da;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f3b4cf,#7bc9c6);transition:width .25s ease}
+.progress-label{font-weight:900;min-width:68px;text-align:right}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tab{border:2px solid var(--line);background:white;border-radius:14px;padding:9px 13px;font-weight:900;cursor:pointer;box-shadow:2px 3px 0 #d9d2c7}
+.tab[aria-current="page"]{background:var(--yellow);transform:translateY(1px);box-shadow:1px 2px 0 #c6bda8}
+.screen{display:none}.screen.active{display:block}
+.card{background:var(--paper);border:3px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:4px 5px 0 #d9d1c5}
+.card h2{font-size:clamp(1.45rem,3vw,2.2rem);margin:0 0 6px}.card h3{margin:14px 0 6px}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;border:2px solid var(--line);border-radius:50%;font-weight:900;margin-right:8px;background:var(--yellow);box-shadow:2px 2px 0 #c6bda8}
+.reading-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:18px;align-items:start}
+.story{font-size:1.08rem;background:#fff;border:3px solid #e6a7c0;border-radius:22px;padding:18px}
+.story p{margin:.65em 0}
+.illustration{min-height:360px;background:linear-gradient(145deg,#fff1d2,#f4cba9 52%,#d1e8e4);border:3px solid var(--line);border-radius:22px;padding:16px;position:relative;overflow:hidden}
+.box{position:absolute;left:14%;right:10%;bottom:7%;height:39%;background:#c7894b;border:4px solid var(--line);transform:skewY(-2deg);box-shadow:inset 0 0 0 7px #dca765}
+.book{position:absolute;left:24%;top:20%;width:48%;height:42%;background:#4f7895;border:4px solid var(--line);border-radius:7px;transform:rotate(-6deg);box-shadow:8px 8px 0 rgba(0,0,0,.12)}
+.book:after{content:"Cuaderno\A de mi abuelo";white-space:pre;position:absolute;inset:23% 13%;background:#f8e7a7;border:3px solid var(--line);border-radius:5px;text-align:center;padding:8px;font-weight:900;transform:rotate(3deg)}
+.compass{position:absolute;width:92px;height:92px;border:5px solid var(--line);border-radius:50%;right:9%;bottom:18%;background:#f1c95b;box-shadow:inset 0 0 0 8px #fff3bd;transform:rotate(8deg)}
+.compass:after{content:"✦";position:absolute;inset:8px;display:grid;place-items:center;font-size:3rem;color:#c45d47}
+.ticket{position:absolute;left:12%;bottom:19%;background:#f3a277;border:3px solid var(--line);padding:8px 13px;font-weight:900;transform:rotate(8deg)}
+.choice-grid{display:grid;gap:10px;margin-top:12px}
+.choice{width:100%;text-align:left;border:2px solid var(--line);background:white;border-radius:15px;padding:12px 14px;cursor:pointer;font-weight:800;box-shadow:2px 3px 0 #ddd4c6}
+.choice:hover{transform:translateY(-1px)}
+.choice.correct{background:#d9f0d7}.choice.wrong{background:#f6d2d7}.choice.selected{outline:4px solid #f1d66f}
+.feedback{margin-top:10px;font-weight:900;min-height:1.5em}
+.feedback.ok{color:#2e6d3e}.feedback.no{color:#9e3b4a}
+.textarea{width:100%;min-height:94px;border:2px solid var(--line);border-radius:14px;padding:12px;background:#fff;font-size:1rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.action{border:2px solid var(--line);background:var(--yellow);border-radius:14px;padding:10px 15px;font-weight:900;cursor:pointer;box-shadow:2px 3px 0 #c8b783}.action.secondary{background:white}.action.teal{background:var(--turq)}
+.evidence{background:#fff;border:2px dashed #9b82b7;border-radius:16px;padding:14px;margin:10px 0}
+.order-list{display:grid;gap:10px}.order-item{display:flex;gap:8px;align-items:center;background:white;border:2px solid var(--line);border-radius:14px;padding:10px}.order-item span{flex:1;font-weight:800}.move{width:42px;height:42px;border:2px solid var(--line);border-radius:11px;background:var(--blue);font-weight:900;cursor:pointer}
+.vm-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,56px);gap:8px;align-items:center;padding:10px 0;border-bottom:1px dashed #b9b1a7}.vm-row:last-child{border-bottom:0}.vm-row p{margin:0}.vm{height:46px;border:2px solid var(--line);border-radius:12px;background:white;font-weight:900;cursor:pointer}.vm.sel{background:var(--yellow)}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.summary-box{border:3px solid var(--line);border-radius:18px;padding:14px;background:white}.summary-box:nth-child(1){background:#fde3ee}.summary-box:nth-child(2){background:#def4f1}.summary-box:nth-child(3){background:#fff1b8}
+.result{font-size:1.15rem;font-weight:900;padding:14px;border:3px solid var(--line);border-radius:16px;background:#fff;margin-top:14px}
+.small{font-size:.92rem;color:var(--muted)}
+@media (max-width:760px){.reading-grid{grid-template-columns:1fr}.illustration{min-height:280px}.summary-grid{grid-template-columns:1fr}.vm-row{grid-template-columns:1fr repeat(3,48px)}.app{padding:10px}.hero,.card{padding:15px}}
+@media print{body{background:white}.tabs,.progress-wrap,.toolbar{display:none!important}.screen{display:block!important}.app{max-width:none;padding:0}.hero,.card{box-shadow:none;break-inside:avoid}.illustration{min-height:260px}}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <section class="hero">
+    <h1>La caja del trastero</h1>
+    <div class="subtitle">Comprensión lectora · lee, piensa, busca pruebas y explica</div>
+    <div class="progress-wrap"><div class="progress"><span id="bar"></span></div><div class="progress-label" id="progressLabel">0 / 6</div></div>
+  </section>
+
+  <nav class="tabs" aria-label="Secciones">
+    <button class="tab" data-screen="lectura" aria-current="page">1 · Lectura</button>
+    <button class="tab" data-screen="pistas">2 · Pistas</button>
+    <button class="tab" data-screen="orden">3 · Ordena</button>
+    <button class="tab" data-screen="vocab">4 · Palabras</button>
+    <button class="tab" data-screen="vm">5 · V / M / ?</button>
+    <button class="tab" data-screen="resumen">6 · Resumen</button>
+  </nav>
+
+  <section class="screen active" id="lectura">
+    <div class="card">
+      <h2><span class="badge">1</span>Lee con calma</h2>
+      <div class="reading-grid">
+        <article class="story">
+          <p>Marta llevaba toda la tarde ayudando a ordenar el trastero. Había cajas de todos los tamaños, mantas dobladas y objetos que nadie utilizaba desde hacía años. Cuando ya empezaba a aburrirse, vio una caja pequeña cubierta de polvo y atada con una cuerda.</p>
+          <p>—¿Y esto? —preguntó.</p>
+          <p>Su madre sonrió y le dijo que podía abrirla. Dentro encontró varias fotografías antiguas, una brújula, unas entradas de tren y un cuaderno azul. Marta abrió el cuaderno con cuidado. En la primera página aparecía el nombre de su abuelo.</p>
+          <p>Siguió leyendo y descubrió que, cuando era joven, había viajado a muchos lugares y anotaba en aquel cuaderno todo lo que veía. Marta miró de nuevo las fotografías y la brújula. De repente, el trastero dejó de parecerle aburrido.</p>
+          <p>—Creo que acabo de encontrar un tesoro —dijo sonriendo.</p>
+          <p>Y siguió leyendo.</p>
+        </article>
+        <div class="illustration" aria-label="Ilustración de una caja antigua con cuaderno, brújula y billete de tren">
+          <div class="book"></div><div class="box"></div><div class="ticket">BILLETE DE TREN</div><div class="compass"></div>
+        </div>
+      </div>
+      <div class="toolbar"><button class="action teal done" data-done="lectura">Ya la he leído</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="pistas">
+    <div class="card">
+      <h2><span class="badge">2</span>Detective de pistas</h2>
+      <p><strong>No quiero respuestas rápidas: quiero pruebas del texto.</strong></p>
+      <div class="evidence"><h3>1 · El abuelo de Marta había viajado mucho.</h3><p>Escribe una frase o una pista del texto que lo demuestre.</p><textarea class="textarea" id="ev1"></textarea></div>
+      <div class="evidence"><h3>2 · Marta cambió de actitud mientras ordenaba.</h3><p>¿Qué parte del texto te da esa pista?</p><textarea class="textarea" id="ev2"></textarea></div>
+      <div class="evidence"><h3>3 · Lo que encontró era especial para Marta.</h3><p>Encuentra la prueba y explica por qué.</p><textarea class="textarea" id="ev3"></textarea></div>
+      <div class="toolbar"><button class="action teal" id="checkEvidence">Comprobar mis pistas</button><button class="action secondary" id="showEvidence">Necesito una pista</button></div>
+      <div class="feedback" id="evFeedback" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="orden">
+    <div class="card">
+      <h2><span class="badge">3</span>Ordenamos la historia</h2>
+      <p>Usa las flechas para colocar los acontecimientos en el orden en que suceden.</p>
+      <div class="order-list" id="orderList"></div>
+      <div class="toolbar"><button class="action teal" id="checkOrder">Comprobar orden</button><button class="action secondary" id="shuffleOrder">Mezclar otra vez</button></div>
+      <div class="feedback" id="orderFeedback" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="vocab">
+    <div class="card"><h2><span class="badge">4</span>Palabras en contexto</h2><p>Elige el significado que encaja <strong>en esta historia</strong>.</p><div id="vocabQuiz"></div><div class="feedback" id="vocabFeedback" aria-live="polite"></div></div>
+  </section>
+
+  <section class="screen" id="vm">
+    <div class="card">
+      <h2><span class="badge">5</span>¿Verdad, mentira o no lo sabemos?</h2>
+      <p>Marca <strong>V</strong>, <strong>M</strong> o <strong>?</strong>. Recuerda: que algo sea posible no significa que el texto lo diga.</p>
+      <div id="vmList"></div>
+      <div class="toolbar"><button class="action teal" id="checkVM">Comprobar</button><button class="action secondary" id="resetVM">Borrar respuestas</button></div>
+      <div class="feedback" id="vmFeedback" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="resumen">
+    <div class="card">
+      <h2><span class="badge">6</span>Cuéntame la historia</h2>
+      <p>Resume <strong>sin copiar</strong>: principio · descubrimiento · final.</p>
+      <div class="summary-grid">
+        <div class="summary-box"><h3>1 · Principio</h3><p>Al principio...</p><textarea class="textarea" id="sum1"></textarea></div>
+        <div class="summary-box"><h3>2 · Descubrimiento</h3><p>Lo más importante que descubre Marta es...</p><textarea class="textarea" id="sum2"></textarea></div>
+        <div class="summary-box"><h3>3 · Final</h3><p>Al final...</p><textarea class="textarea" id="sum3"></textarea></div>
+      </div>
+      <h3>¿Cómo he comprendido?</h3>
+      <label>La pregunta que más me hizo pensar fue...<textarea class="textarea" id="meta1"></textarea></label>
+      <label>Cuando no sabía una respuesta, me ayudó...<textarea class="textarea" id="meta2"></textarea></label>
+      <label>La próxima vez puedo...<textarea class="textarea" id="meta3"></textarea></label>
+      <div class="toolbar"><button class="action teal" id="finish">Terminar actividad</button><button class="action secondary" id="restart">Volver a empezar</button></div>
+      <div class="result" id="finalResult" hidden></div>
+    </div>
+  </section>
+
+  <p class="small">Gabinete psicopedagógico · Recurso interactivo de comprensión lectora · Funciona sin conexión.</p>
+</main>
+<script>
+(function(){
+  'use strict';
+  const root=document.getElementById('app');
+  const screens=[...root.querySelectorAll('.screen')];
+  const tabs=[...root.querySelectorAll('.tab')];
+  const completed=new Set();
+  const bar=document.getElementById('bar');
+  const label=document.getElementById('progressLabel');
+  function updateProgress(){const n=completed.size;bar.style.width=(n/6*100)+'%';label.textContent=n+' / 6';}
+  function show(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));tabs.forEach(t=>t.setAttribute('aria-current',t.dataset.screen===id?'page':'false'));window.scrollTo({top:0,behavior:'smooth'});}
+  tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.screen)));
+  root.querySelectorAll('.done').forEach(b=>b.addEventListener('click',()=>{completed.add(b.dataset.done);updateProgress();show('pistas');}));
+
+  const evFeedback=document.getElementById('evFeedback');
+  document.getElementById('showEvidence').addEventListener('click',()=>{evFeedback.className='feedback';evFeedback.textContent='Pista: busca las frases donde aparece “cuando era joven”, el momento en que el trastero deja de parecer aburrido y la palabra “tesoro”.';});
+  document.getElementById('checkEvidence').addEventListener('click',()=>{
+    const vals=['ev1','ev2','ev3'].map(id=>document.getElementById(id).value.trim());
+    if(vals.some(v=>v.length<8)){evFeedback.className='feedback no';evFeedback.textContent='Escribe una pista un poco más concreta en cada apartado.';return;}
+    completed.add('pistas'); updateProgress(); evFeedback.className='feedback ok'; evFeedback.textContent='Bien: has buscado pruebas y no solo respuestas. Puedes pasar a ordenar la historia.';
+  });
+
+  const orderData=[
+    ['A','Marta está ayudando a ordenar el trastero y empieza a aburrirse.'],
+    ['B','Marta encuentra una caja pequeña cubierta de polvo.'],
+    ['C','Dentro de la caja aparecen fotos, una brújula, billetes de tren y un cuaderno.'],
+    ['D','Marta abre un cuaderno azul y ve el nombre de su abuelo.'],
+    ['E','Marta descubre que su abuelo anotaba sus viajes en el cuaderno.'],
+    ['F','Marta dice que ha encontrado un tesoro y sigue leyendo.']
+  ];
+  let currentOrder=[...orderData].sort(()=>Math.random()-.5);
+  const orderList=document.getElementById('orderList');
+  function renderOrder(){orderList.innerHTML='';currentOrder.forEach((item,i)=>{const row=document.createElement('div');row.className='order-item';const text=document.createElement('span');text.textContent=(i+1)+' · '+item[1];const up=document.createElement('button');up.className='move';up.type='button';up.textContent='↑';up.disabled=i===0;up.addEventListener('click',()=>move(i,-1));const down=document.createElement('button');down.className='move';down.type='button';down.textContent='↓';down.disabled=i===currentOrder.length-1;down.addEventListener('click',()=>move(i,1));row.append(text,up,down);orderList.appendChild(row);});}
+  function move(i,d){const j=i+d;[currentOrder[i],currentOrder[j]]=[currentOrder[j],currentOrder[i]];renderOrder();}
+  document.getElementById('shuffleOrder').addEventListener('click',()=>{currentOrder=[...orderData].sort(()=>Math.random()-.5);renderOrder();document.getElementById('orderFeedback').textContent='';});
+  document.getElementById('checkOrder').addEventListener('click',()=>{const ok=currentOrder.every((x,i)=>x[0]===orderData[i][0]);const f=document.getElementById('orderFeedback');f.className='feedback '+(ok?'ok':'no');f.textContent=ok?'¡Perfecto! Has reconstruido la historia.':'Todavía hay algún acontecimiento fuera de sitio. Relee qué ocurrió antes y después.';if(ok){completed.add('orden');updateProgress();}}); renderOrder();
+
+  const vocab=[
+    {w:'TRASTERO',opts:['Una habitación para guardar objetos que no se usan a diario.','Un lugar donde se compran billetes.','Una habitación para dormir.'],a:0},
+    {w:'BRÚJULA',opts:['Un objeto que sirve para orientarse.','Un cuaderno para escribir viajes.','Una caja para guardar fotografías.'],a:0},
+    {w:'FOTOGRAFÍAS ANTIGUAS',opts:['Imágenes tomadas hace tiempo.','Dibujos inventados por Marta.','Mapas de lugares desconocidos.'],a:0},
+    {w:'TESORO',opts:['Algo valioso o especial para quien lo encuentra.','Solo una caja llena de monedas.','Un objeto que siempre cuesta mucho dinero.'],a:0}
+  ];
+  let vocabRight=0; const vq=document.getElementById('vocabQuiz'); const vf=document.getElementById('vocabFeedback');
+  vocab.forEach((q,qi)=>{const box=document.createElement('div');box.className='evidence';box.innerHTML='<h3>'+q.w+'</h3>';const grid=document.createElement('div');grid.className='choice-grid';q.opts.forEach((o,oi)=>{const b=document.createElement('button');b.className='choice';b.type='button';b.textContent=o;b.addEventListener('click',()=>{if(box.dataset.done)return;box.dataset.done='1';[...grid.children].forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('correct');});if(oi===q.a){vocabRight++;b.classList.add('correct');}else b.classList.add('wrong');if([...vq.querySelectorAll('.evidence')].every(x=>x.dataset.done==='1')){vf.className='feedback '+(vocabRight===4?'ok':'no');vf.textContent=vocabRight===4?'¡Muy bien! Has usado el contexto para comprender todas las palabras.':'Has acertado '+vocabRight+' de 4. Fíjate en cómo se usa cada palabra dentro de la historia.';completed.add('vocab');updateProgress();}});grid.appendChild(b);});box.appendChild(grid);vq.appendChild(box);});
+
+  const vmData=[
+    ['Marta estaba ordenando el trastero con su madre.','V'],
+    ['La caja llevaba muchos años sin abrirse.','?'],
+    ['El abuelo de Marta había viajado en avión.','?'],
+    ['Marta encontró fotografías antiguas.','V'],
+    ['Al principio, Marta estaba encantada de ordenar el trastero.','M'],
+    ['El cuaderno pertenecía a su abuelo.','V'],
+    ['Marta decidió quedarse con la brújula.','?'],
+    ['Al final, Marta quería seguir leyendo.','V']
+  ];
+  const answers={}; const vmList=document.getElementById('vmList');
+  vmData.forEach((q,i)=>{const row=document.createElement('div');row.className='vm-row';const p=document.createElement('p');p.innerHTML='<strong>'+(i+1)+'.</strong> '+q[0];row.appendChild(p);['V','M','?'].forEach(v=>{const b=document.createElement('button');b.className='vm';b.type='button';b.textContent=v;b.addEventListener('click',()=>{answers[i]=v;[...row.querySelectorAll('.vm')].forEach(x=>x.classList.toggle('sel',x===b));});row.appendChild(b);});vmList.appendChild(row);});
+  document.getElementById('checkVM').addEventListener('click',()=>{const f=document.getElementById('vmFeedback');if(Object.keys(answers).length<vmData.length){f.className='feedback no';f.textContent='Falta alguna respuesta.';return;}let n=0;vmData.forEach((q,i)=>{if(answers[i]===q[1])n++;});f.className='feedback '+(n>=6?'ok':'no');f.textContent='Has acertado '+n+' de 8. Recuerda: “?” significa que el texto no da esa información.';completed.add('vm');updateProgress();});
+  document.getElementById('resetVM').addEventListener('click',()=>{Object.keys(answers).forEach(k=>delete answers[k]);root.querySelectorAll('.vm').forEach(b=>b.classList.remove('sel'));document.getElementById('vmFeedback').textContent='';});
+
+  document.getElementById('finish').addEventListener('click',()=>{const ids=['sum1','sum2','sum3','meta1','meta2','meta3'];const vals=ids.map(id=>document.getElementById(id).value.trim());const r=document.getElementById('finalResult');if(vals.slice(0,3).some(v=>v.length<8)){r.hidden=false;r.textContent='Completa primero las tres partes del resumen con tus propias palabras.';return;}completed.add('resumen');updateProgress();r.hidden=false;r.innerHTML='¡Actividad terminada! Has leído, buscado pruebas, ordenado, usado el contexto y resumido. <br><span class="small">Lo importante no es hacerlo rápido, sino poder explicar cómo sabes cada respuesta.</span>';});
+  document.getElementById('restart').addEventListener('click',()=>{if(!confirm('¿Quieres borrar todas las respuestas y empezar de nuevo?'))return;location.reload();});
+  updateProgress();
+})();
+</script>
+</body>
+</html>
