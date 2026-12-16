@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aprender a aprender · Ventanas de aprendizaje</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#f9eee5;color:#09275e;font:16px system-ui;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center}main{position:relative;width:min(100%,calc((100dvh - 60px) * 1808/870),1808px);aspect-ratio:1808/870}main>img{display:block;width:100%;height:100%;object-fit:contain}.tile{position:absolute;border:0;background:transparent;cursor:pointer;touch-action:manipulation;padding:0;border-radius:10%;overflow:hidden}.tile:before{content:'';position:absolute;inset:2px;border-radius:8%;background:transparent;transition:background .22s}.tile:is(:hover,:focus-visible,:active,.lit):before{background:#ffffff55}.tile:focus-visible{outline:3px solid #09275e;outline-offset:-4px}.back{border-radius:24px}.mobile{display:none}@media(orientation:portrait){main{width:100%}}@media(max-width:600px){.mobile{display:grid;grid-template-columns:1fr;gap:8px;width:92%;padding:12px 0}.mobile button,.mobile a{font:inherit;color:#09275e;background:#fff9;border:1px solid #c9bbaa;border-radius:12px;padding:12px;text-decoration:none}}@media(prefers-reduced-motion:reduce){.tile:before{transition:none}} button.tile{font:inherit} .libreta{margin:12px;padding:9px 16px;border:1px solid #168ad5;border-radius:22px;background:#fff9;color:#09275e;text-decoration:none;font-weight:650}dialog{border:0;border-radius:18px;padding:24px;color:#09275e;max-width:90vw}dialog::backdrop{background:#09275e55}dialog button{font:inherit;padding:8px 14px;cursor:pointer}</style>
+<style>*{box-sizing:border-box}body{margin:0;background:#f9eee5;color:#09275e;font:16px system-ui;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center}main{position:relative;width:min(100%,calc((100dvh - 60px) * 1808/870),1808px);aspect-ratio:1808/870}main>img{display:block;width:100%;height:100%;object-fit:contain}.tile{position:absolute;border:0;background:transparent;cursor:pointer;touch-action:manipulation;padding:0;border-radius:10%;overflow:hidden}.tile:before{content:'';position:absolute;inset:2px;border-radius:8%;background:transparent;transition:background .22s}.tile:is(:hover,:focus-visible,:active,.lit):before{background:#ffffff55}.tile:focus-visible{outline:3px solid #09275e;outline-offset:-4px}.back{border-radius:24px}.mobile{display:none}@media(orientation:portrait){main{width:100%}}@media(max-width:600px){.mobile{display:grid;grid-template-columns:1fr;gap:8px;width:92%;padding:12px 0}.mobile button,.mobile a{font:inherit;color:#09275e;background:#fff9;border:1px solid #c9bbaa;border-radius:12px;padding:12px;text-decoration:none}}@media(prefers-reduced-motion:reduce){.tile:before{transition:none}} button.tile{font:inherit} .libreta{margin:12px;padding:9px 16px;border:1px solid #168ad5;border-radius:22px;background:#fff9;color:#09275e;text-decoration:none;font-weight:650}dialog{border:0;border-radius:18px;padding:24px;color:#09275e;max-width:90vw}dialog::backdrop{background:#09275e55}dialog button{font:inherit;padding:8px 14px;cursor:pointer}#carpeta-recursos{display:grid;gap:8px;margin:12px 0}#carpeta-recursos:empty{display:none}#carpeta-recursos a{display:block;padding:10px 14px;background:#e5eef5;border-radius:12px;color:#09275e;font-weight:650}#carpeta-recursos a:hover,#carpeta-recursos a:focus-visible{background:#d4e5f0}</style>
 </head>
 <body>
 <main aria-label="Estantería de Aprender a aprender">
@@ -27,14 +27,35 @@
 <a class="libreta" href="aprender_a_aprender.html">Abrir la libreta general</a>
 <dialog aria-labelledby="carpeta-titulo">
 <h2 id="carpeta-titulo"></h2>
-<p>La libreta de este archivador está pendiente de publicación.</p>
+<p id="carpeta-aviso">La libreta de este archivador está pendiente de publicación.</p>
+<div id="carpeta-recursos"></div>
 <form method="dialog"><button>Cerrar</button></form>
 </dialog>
 <script>
 const dialog = document.querySelector('dialog');
+const resourceList = document.querySelector('#carpeta-recursos');
+const notice = document.querySelector('#carpeta-aviso');
+const resources = new Map([
+  ['Comprendo lo que estudio', [
+    ['Blu, detective de ideas · Interactivo', 'Blu_detective_de_ideas.html'],
+    ['El tema y la idea principal · En papel', '20_Blu_detective_de_ideas_Tema_e_idea_principal.pdf']
+  ]],
+  ['Organizo la información', [
+    ['Blu y el subrayador inteligente · Interactivo', 'Blu_el_subrayador_inteligente.html'],
+    ['01 · Blu · Une ideas · Mapas conceptuales', '01_Blu_Une_ideas_Mapas_conceptuales.html']
+  ]]
+]);
 document.querySelectorAll('[data-carpeta]').forEach(button => {
   button.addEventListener('click', () => {
     document.querySelector('#carpeta-titulo').textContent = button.dataset.carpeta;
+    const entries = resources.get(button.dataset.carpeta) ?? [];
+    notice.hidden = entries.length > 0;
+    resourceList.replaceChildren(...entries.map(([label, href]) => {
+      const link = document.createElement('a');
+      link.textContent = label;
+      link.href = href;
+      return link;
+    }));
     const tile = [...document.querySelectorAll('.tile[data-carpeta]')].find(item => item.dataset.carpeta === button.dataset.carpeta);
     tile.classList.add('lit');
     dialog.showModal();
