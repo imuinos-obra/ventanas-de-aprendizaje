@@ -1,0 +1,213 @@
+[
+  {
+    "title": "Estación E–LL–A",
+    "section": "Lectoescritura · Acentuación",
+    "keywords": "sílabas tónica agudas llanas esdrújulas tilde ortografía",
+    "formats": {
+      "Interactivo": "LE_Acentuacion_Estacion_ELLA_Interactivo.html"
+    }
+  },
+  {
+    "title": "La imprenta de la B y la V",
+    "section": "Lectoescritura · Ortografía",
+    "keywords": "b v be uve escritura",
+    "formats": {
+      "Interactivo": "20_ortografia-b-v-la-imprenta.html"
+    }
+  },
+  {
+    "title": "Construye tu texto con Blu",
+    "section": "Lectoescritura · Creamos textos",
+    "keywords": "escritura expresión escrita frases párrafos",
+    "formats": {
+      "Interactivo": "30_expresion-escrita-construye-tu-texto-blu-interactivo.html"
+    }
+  },
+  {
+    "title": "Blu y el puente de las palabras",
+    "section": "Lectoescritura · Palabras en las frases",
+    "keywords": "contar palabras conciencia léxica audio",
+    "formats": {
+      "Interactivo": "Blu_y_el_puente_de_las_palabras.html"
+    }
+  },
+  {
+    "title": "El monstruo comepalabras",
+    "section": "Lectoescritura · Palabras en las frases",
+    "keywords": "contar palabras conciencia léxica",
+    "formats": {
+      "Interactivo": "El_monstruo_comepalabras.html"
+    }
+  },
+  {
+    "title": "Detectives de palabras",
+    "section": "Lectoescritura · Palabras en las frases",
+    "keywords": "cuántas palabras hay contar separar conciencia léxica",
+    "formats": {
+      "En papel": "Detectives_de_palabras.pdf"
+    }
+  },
+  {
+    "title": "Palabras en su sitio",
+    "section": "Lectoescritura · Palabras en las frases",
+    "keywords": "ordenar frases",
+    "formats": {
+      "Interactivo": "palabras_en_su_sitio.html"
+    }
+  },
+  {
+    "title": "La caja del trastero",
+    "section": "Lectoescritura · Comprendemos lo que leemos",
+    "keywords": "lectura comprensión cuento",
+    "formats": {
+      "Interactivo": "comprension-lectora-la-caja-del-trastero.html"
+    }
+  },
+  {
+    "title": "Blu, detective de ideas",
+    "section": "Aprender a aprender · Comprende lo que estudias",
+    "keywords": "tema idea principal comprensión",
+    "formats": {
+      "Interactivo": "Blu_detective_de_ideas.html",
+      "En papel": "20_Blu_detective_de_ideas_Tema_e_idea_principal.pdf"
+    }
+  },
+  {
+    "title": "Blu y el subrayador inteligente",
+    "section": "Aprender a aprender · Selecciona y subraya",
+    "keywords": "subrayado esquema ideas principales",
+    "formats": {
+      "Interactivo": "Blu_el_subrayador_inteligente.html"
+    }
+  },
+  {
+    "title": "01 · Blu · Une ideas",
+    "section": "Aprender a aprender · Mapas conceptuales",
+    "keywords": "conceptos enlaces relacionar organizar",
+    "formats": {
+      "Interactivo": "01_Blu_Une_ideas_Mapas_conceptuales.html"
+    }
+  },
+  {
+    "title": "Misión pausa",
+    "section": "Funciones ejecutivas · Control inhibitorio",
+    "keywords": "autocontrol inhibición pausa",
+    "formats": {
+      "Interactivo": "Mision_Pausa.html"
+    }
+  },
+  {
+    "title": "Blu y el mando al revés",
+    "section": "Funciones ejecutivas",
+    "keywords": "control inhibitorio atención",
+    "formats": {
+      "Interactivo": "20_Blu_y_el_mando_al_reves.html"
+    }
+  },
+  {
+    "title": "Blu cambia la regla",
+    "section": "Funciones ejecutivas",
+    "keywords": "flexibilidad cognitiva",
+    "formats": {
+      "Interactivo": "Blu-cambia-la-regla.html"
+    }
+  },
+  {
+    "title": "Blu planifica la misión · Nivel reto",
+    "section": "Funciones ejecutivas · Planificación",
+    "keywords": "ordenar pasos secuencias",
+    "formats": {
+      "Interactivo": "Blu-planifica-la-mision-reto.html"
+    }
+  },
+  {
+    "title": "Blu recuerda · Reto",
+    "section": "Atención, memoria y funciones ejecutivas",
+    "keywords": "memoria de trabajo",
+    "formats": {
+      "Interactivo": "Blu-recuerda-reto.html"
+    }
+  },
+  {
+    "title": "El noticiero de Blu",
+    "section": "Emociones y convivencia · Comprendo mis emociones",
+    "keywords": "emociones hechos suposiciones sentimientos puntos de vista",
+    "formats": {
+      "Interactivo": "EC_Comprendo_mis_emociones_El_noticiero_de_Blu_V2.html",
+      "En papel": "EC_Comprendo_mis_emociones_El_noticiero_de_Blu_Imprimible.pdf"
+    }
+  },
+  {
+    "title": "Entorno rural y urbano",
+    "section": "Unidades de Indagación · 3.º de Primaria",
+    "keywords": "ciudad campo español inglés UIT",
+    "formats": {
+      "Interactivo": "UIT_03_Entorno_rural_y_urbano_3EP_ES_EN_Clase.html"
+    }
+  },
+  {
+    "title": "Los tres sectores económicos",
+    "section": "Unidades de Indagación · Cómo nos organizamos · 3.º de Primaria",
+    "keywords": "primario secundario terciario profesiones UIT",
+    "formats": {
+      "Interactivo": "UIT_3EP_Los_3_sectores_economicos.html",
+      "En papel": "recursos/como-nos-organizamos/3-primaria/los-tres-sectores-economicos.pdf"
+    }
+  },
+  {
+    "title": "¿Cómo llegó mi camiseta hasta mí?",
+    "section": "Unidades de Indagación · Cómo nos organizamos · 3.º de Primaria",
+    "keywords": "sectores económicos lectura UIT",
+    "formats": {
+      "En papel": "recursos/como-nos-organizamos/3-primaria/como-llego-mi-camiseta.webp"
+    }
+  },
+  {
+    "title": "Tarjetas de profesiones",
+    "section": "Unidades de Indagación · Cómo nos organizamos · 3.º de Primaria",
+    "keywords": "trabajos sectores económicos español inglés UIT",
+    "formats": {
+      "En papel": "recursos/como-nos-organizamos/3-primaria/tarjetas-de-profesiones.pdf"
+    }
+  },
+  {
+    "title": "Ciencia, tecnología e inventos",
+    "section": "Unidades de Indagación · Cómo funciona el mundo · 6.º de Primaria",
+    "keywords": "ciencia inventos UIT",
+    "formats": {
+      "Interactivo": "UIT_6EP_Ciencia_tecnologia_inventos.html"
+    }
+  },
+  {
+    "title": "Adivinanzas de animales",
+    "section": "Unidades de Indagación · Compartimos el planeta · 3.º de Primaria",
+    "keywords": "animales lectura UIT",
+    "formats": {
+      "En papel": "recursos/compartimos-el-planeta/3-primaria/adivinanzas-de-animales.pdf"
+    }
+  },
+  {
+    "title": "La ardilla y el invierno",
+    "section": "Unidades de Indagación · Compartimos el planeta · 3.º de Primaria",
+    "keywords": "lectura animales Lola UIT",
+    "formats": {
+      "En papel": "recursos/compartimos-el-planeta/3-primaria/la-ardilla-y-el-invierno.webp"
+    }
+  },
+  {
+    "title": "La tortuga y la isla de plástico",
+    "section": "Unidades de Indagación · Compartimos el planeta · 3.º de Primaria",
+    "keywords": "lectura reciclaje contaminación océano UIT",
+    "formats": {
+      "En papel": "recursos/compartimos-el-planeta/3-primaria/la-tortuga-y-la-isla-de-plastico.webp"
+    }
+  },
+  {
+    "title": "Salva el ecosistema",
+    "section": "Unidades de Indagación · Compartimos el planeta · 3.º de Primaria",
+    "keywords": "ecosistema medio ambiente UIT",
+    "formats": {
+      "En papel": "recursos/compartimos-el-planeta/3-primaria/salva-el-ecosistema.pdf"
+    }
+  }
+]

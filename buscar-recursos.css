@@ -1,0 +1,78 @@
+.search-heading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(5px, 1cqw, 16px);
+}
+.search-heading h1 { margin: 0; font: inherit; letter-spacing: inherit; }
+.search-open, .search-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #244e78;
+  border-radius: 50%;
+  background: #fffaf3;
+  color: #09275e;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.search-open:hover, .search-close:hover { background: #e6f4fb; }
+.search-open:focus-visible, .search-close:focus-visible, .resource-search a:focus-visible {
+  outline: 3px solid #2478ba;
+  outline-offset: 3px;
+}
+.search-glass {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  position: relative;
+  margin: -4px 4px 0 0;
+}
+.search-glass::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  left: 9px;
+  top: 11px;
+  transform: rotate(45deg);
+}
+.resource-search {
+  width: min(94vw, 600px);
+  max-height: 88dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid #8aacc9;
+  border-radius: 20px;
+  background: #fffaf3;
+  color: #09275e;
+}
+.resource-search::backdrop { background: #09275e88; }
+.resource-search header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.resource-search h2 { margin: 0; font-size: 1.4rem; }
+.search-close { font-size: 1.5rem; }
+.resource-search label { display: block; margin: 14px 0 6px; }
+.resource-search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #7192ab;
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+}
+.resource-results { list-style: none; margin: 0; padding: 0; }
+.resource-results li { padding: 12px 0; border-top: 1px solid #d5e1ea; }
+.resource-results p { margin: 4px 0; color: #38536d; font-size: .9rem; }
+.resource-results a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 8px; padding: 0 10px; color: inherit; }
+@container (max-width: 550px) {
+  .search-heading { top: 0; }
+  .search-open { width: 36px; height: 36px; }
+}
