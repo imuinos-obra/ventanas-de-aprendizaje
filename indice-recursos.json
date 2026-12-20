@@ -209,5 +209,13 @@
     "formats": {
       "En papel": "recursos/compartimos-el-planeta/3-primaria/salva-el-ecosistema.pdf"
     }
+  },
+  {
+    "title": "¿Qué me ayuda ahora?",
+    "section": "Emociones y convivencia · Aprendo a regularme",
+    "keywords": "regulación emocional autorregulación calma frustración estrategias pedir ayuda Blu",
+    "formats": {
+      "Interactivo": "EC_Aprendo_a_regularme_Que_me_ayuda_ahora.html"
+    }
   }
 ]
