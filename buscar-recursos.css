@@ -12,20 +12,25 @@
   cursor: pointer;
   pointer-events: auto;
 }
+.scene:has(.search-open) {
+  width: min(100vw, calc((100dvh - 70px) * 1670 / 942), 1670px);
+  margin-bottom: 56px;
+}
 .search-open {
   position: absolute;
-  top: 6.8%;
-  left: 16.5%;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
   gap: 8px;
   width: auto;
   height: 44px;
-  padding: 0 12px;
+  padding: 0 16px;
   border-color: #244e7866;
   border-radius: 22px;
   background: #f5fbff;
-  font: 600 14px Arial, sans-serif;
+  font: 500 15px 'MuseoModerno', sans-serif;
   white-space: nowrap;
 }
 .search-open .search-glass { flex: none; }
@@ -82,9 +87,3 @@
 .resource-results li { padding: 12px 0; border-top: 1px solid #d5e1ea; }
 .resource-results p { margin: 4px 0; color: #38536d; font-size: .9rem; }
 .resource-results a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 8px; padding: 0 10px; color: inherit; }
-@container (max-width: 760px) {
-  .search-open { top: -50px; left: 4%; }
-}
-@media (max-width: 760px), (max-height: 449px) {
-  body:has(.search-open) { padding-top: 50px; }
-}
