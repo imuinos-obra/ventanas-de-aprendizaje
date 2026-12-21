@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fracciones y decimales · Matemáticas · Ventanas de aprendizaje</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f9eee5;color:#09275e;font:16px system-ui;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}nav{width:min(100%,1646px);padding:8px 16px}a,button{font:inherit}nav a{color:#09275e;text-decoration:none;font-weight:600}main{position:relative;width:min(100vw,calc((100dvh - 65px)*var(--proporcion)),1821px)}img{display:block;width:100%;height:auto}.tile{position:absolute;border:0;background:transparent;border-radius:12%;cursor:pointer;touch-action:manipulation;overflow:hidden;padding:0}.tile:before{content:'';position:absolute;inset:4px;border-radius:10%;background:transparent;transition:background .22s}.tile:is(:hover,:focus-visible,:active,.lit):before{background:#ffffff61}.tile:focus-visible{outline:3px dashed #09275e;outline-offset:2px}dialog{border:0;border-radius:18px;padding:24px;max-width:min(90vw,480px);color:#09275e;box-shadow:0 12px 40px #0003}dialog::backdrop{background:#09275e55}dialog button{background:#09275e;color:white;border:0;border-radius:8px;padding:12px 20px;cursor:pointer}dialog{width:min(90vw,480px);max-height:85dvh}dialog h2{margin-top:0}dialog h3{margin-bottom:4px}dialog p{margin-top:0}dialog button{min-height:44px}@media(orientation:portrait){main{width:100%}}@media(prefers-reduced-motion:reduce){.tile:before{transition:none}}</style>
+</head>
+<body>
+<nav><a href="matematicas.html">← Volver a Matemáticas</a></nav>
+<main style="--proporcion:2.107638889">
+  <img src="imagenes-matematicas/fracciones-y-decimales.png" width="1821" height="864" alt="Estantería de Fracciones y decimales">
+  <button type="button" class="tile" style="left:5.436573%;top:23.263889%;width:15.376167%;height:62.615741%" aria-haspopup="dialog" aria-label="Comprendemos las fracciones"></button>
+  <button type="button" class="tile" style="left:20.812740%;top:23.263889%;width:15.595826%;height:62.615741%" aria-haspopup="dialog" aria-label="Comparamos fracciones"></button>
+  <button type="button" class="tile" style="left:36.408567%;top:23.263889%;width:15.595826%;height:62.615741%" aria-haspopup="dialog" aria-label="Operamos con fracciones"></button>
+  <button type="button" class="tile" style="left:52.004393%;top:23.263889%;width:15.156507%;height:62.615741%" aria-haspopup="dialog" aria-label="Números decimales"></button>
+  <button type="button" class="tile" style="left:67.160901%;top:23.263889%;width:15.870401%;height:62.615741%" aria-haspopup="dialog" aria-label="Fracciones, decimales y porcentajes"></button>
+</main>
+<dialog aria-labelledby="nombre-archivador">
+  <h2 id="nombre-archivador"></h2>
+  <h3>Interactivo</h3>
+  <p>Próximamente.</p>
+  <h3>En papel</h3>
+  <p>Próximamente.</p>
+  <form method="dialog"><button>Cerrar</button></form>
+</dialog>
+<script>
+const menu = document.querySelector('dialog');
+const heading = document.querySelector('#nombre-archivador');
+let archivador;
+document.querySelectorAll('.tile').forEach(button => {
+  button.addEventListener('click', () => {
+    archivador = button;
+    button.classList.add('lit');
+    heading.textContent = button.getAttribute('aria-label');
+    menu.showModal();
+  });
+});
+menu.addEventListener('close', () => archivador.classList.remove('lit'));
+</script>
+</body>
+</html>
