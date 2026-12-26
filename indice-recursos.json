@@ -273,5 +273,13 @@
     "formats": {
       "En papel": "30_una_cantidad_varias_formas.pdf"
     }
+  },
+  {
+    "title": "Blu y la estación de las aproximaciones",
+    "section": "Matemáticas · Números · Recta numérica · Estimación y redondeo",
+    "keywords": "redondeo estimación aproximación decenas centenas millares recta numérica cálculo mental",
+    "formats": {
+      "Interactivo": "20_blu_estacion_aproximaciones.html"
+    }
   }
 ]
