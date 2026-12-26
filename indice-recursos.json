@@ -308,5 +308,15 @@
       "Interactivo": "20_el_taller_de_revision_de_blu_V3.html",
       "En papel": "20_el_taller_de_revision_de_blu_fichas.pdf"
     }
+  },
+  {
+    "title": "Antes de calcular · Blu y los problemas",
+    "section": "Matemáticas · Problemas · Comprendemos problemas",
+    "keywords": "comprensión enunciados pregunta datos relevantes datos que sobran subrayar operación problemas cálculo",
+    "formats": {
+      "Interactivo": "20_antes_de_calcular_blu_V2.html",
+      "En papel": "20_antes_de_calcular_blu_fichas.pdf",
+      "Taller del subrayador · En papel": "20_antes_de_calcular_blu_subrayador_fichas.pdf"
+    }
   }
 ]

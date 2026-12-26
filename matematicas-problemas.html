@@ -32,6 +32,17 @@ document.querySelectorAll('.tile').forEach(button => {
     archivador = button;
     button.classList.add('lit');
     heading.textContent = button.getAttribute('aria-label');
+    const slots=menu.querySelectorAll('p');
+    slots.forEach(p=>p.textContent='Próximamente.');
+    if (heading.textContent==='Comprendemos problemas') {
+      const links=[['Antes de calcular · 40 retos','20_antes_de_calcular_blu_V2.html',0],['Antes de calcular · Fichas','20_antes_de_calcular_blu_fichas.pdf',1],['Taller del subrayador · Fichas','20_antes_de_calcular_blu_subrayador_fichas.pdf',1]];
+      slots.forEach(p=>p.replaceChildren());
+      links.forEach(([label,url,k])=>{
+        const a=document.createElement('a');a.textContent=label;a.href=url;
+        a.style.cssText='display:block;padding:12px 14px;margin:6px 0;border-radius:8px;background:#255d50;color:white;text-decoration:none;font-weight:650';
+        if(url.endsWith('.pdf')){a.target='_blank';a.rel='noopener'}slots[k].append(a);
+      });
+    }
     menu.showModal();
   });
 });
