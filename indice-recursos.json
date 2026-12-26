@@ -217,5 +217,61 @@
     "formats": {
       "Interactivo": "EC_Aprendo_a_regularme_Que_me_ayuda_ahora.html"
     }
+  },
+  {
+    "title": "Radar visual",
+    "section": "Atención · Atención selectiva",
+    "keywords": "búsqueda visual discriminación atención selectiva",
+    "formats": {
+      "Interactivo": "20_radar_visual_atencion_selectiva.html"
+    }
+  },
+  {
+    "title": "La estación de vigilancia de Blu",
+    "section": "Atención · Atención sostenida",
+    "keywords": "señales atención sostenida concentración",
+    "formats": {
+      "Interactivo": "20_la_estacion_de_vigilancia_de_blu.html"
+    }
+  },
+  {
+    "title": "Blu cambia de regla",
+    "section": "Atención · Atención alternante",
+    "keywords": "atención alternante forma color foco regla",
+    "formats": {
+      "Interactivo": "20_blu_cambia_de_regla.html"
+    }
+  },
+  {
+    "title": "El plano secreto de Blu",
+    "section": "Memoria · Memoria visual y espacial",
+    "keywords": "posiciones memoria visual espacial mapa",
+    "formats": {
+      "Interactivo": "20_el_plano_secreto_de_blu.html"
+    }
+  },
+  {
+    "title": "Lecturas en tres pasos",
+    "section": "Lectoescritura · Leemos con soltura",
+    "keywords": "fluidez lectura repetida continuidad textos",
+    "formats": {
+      "En papel": "20_lecturas_en_tres_pasos.pdf"
+    }
+  },
+  {
+    "title": "La voz de los signos",
+    "section": "Lectoescritura · Leemos con expresión",
+    "keywords": "prosodia entonación pausas signos puntuación diálogos",
+    "formats": {
+      "En papel": "20_la_voz_de_los_signos.pdf"
+    }
+  },
+  {
+    "title": "Una cantidad, varias formas",
+    "section": "Matemáticas · Números · Componemos y descomponemos",
+    "keywords": "decenas unidades composición descomposición equivalencias",
+    "formats": {
+      "En papel": "30_una_cantidad_varias_formas.pdf"
+    }
   }
 ]

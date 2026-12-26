@@ -22,7 +22,7 @@
   <h3>Interactivo</h3>
   <p>Próximamente.</p>
   <h3>En papel</h3>
-  <p>Próximamente.</p>
+  <p id="paper-empty">Próximamente.</p><div id="paper-resources" hidden><a style="display:block;background:#fff2c9;padding:12px;border-radius:8px;color:#09275e;font-weight:650" href="30_una_cantidad_varias_formas.pdf" target="_blank" rel="noopener">Una cantidad, varias formas · PDF</a></div>
   <form method="dialog"><button>Cerrar</button></form>
 </dialog>
 <script>
@@ -34,6 +34,9 @@ document.querySelectorAll('.tile').forEach(button => {
     archivador = button;
     button.classList.add('lit');
     heading.textContent = button.getAttribute('aria-label');
+    const hasPaper=heading.textContent==='Componemos y descomponemos';
+    document.querySelector('#paper-empty').hidden=hasPaper;
+    document.querySelector('#paper-resources').hidden=!hasPaper;
     menu.showModal();
   });
 });
