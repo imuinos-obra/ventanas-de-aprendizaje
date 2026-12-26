@@ -281,5 +281,14 @@
     "formats": {
       "Interactivo": "20_blu_estacion_aproximaciones.html"
     }
+  },
+  {
+    "title": "La radio secreta de Blu",
+    "section": "Atención, memoria y funciones ejecutivas · Memoria · Memoria verbal y auditiva",
+    "keywords": "memoria auditiva verbal palabras instrucciones orales secuencias escuchar recordar mensajes tarjetas buzones",
+    "formats": {
+      "Interactivo": "20_la_radio_secreta_de_blu_V4.html",
+      "En papel": "20_la_radio_secreta_de_blu_imprimible_V2.pdf"
+    }
   }
 ]
