@@ -290,5 +290,14 @@
       "Interactivo": "20_la_radio_secreta_de_blu_V4.html",
       "En papel": "20_la_radio_secreta_de_blu_imprimible_V2.pdf"
     }
+  },
+  {
+    "title": "El museo de los recuerdos",
+    "section": "Atención, memoria y funciones ejecutivas · Memoria · Retención y recuperación",
+    "keywords": "memoria diferida evocación recuerdo libre reconocimiento retención recuperación memoria visual símbolos tarjetas",
+    "formats": {
+      "Interactivo": "20_el_museo_de_los_recuerdos_V2.html",
+      "En papel": "20_el_museo_de_los_recuerdos_tarjetas_y_pausa.pdf"
+    }
   }
 ]
