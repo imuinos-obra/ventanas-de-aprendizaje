@@ -271,7 +271,7 @@ textarea.field{min-height:92px;resize:vertical}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
+<body><nav aria-label="Volver a Ventanas" style="position:relative;z-index:5;display:block;padding:8px 14px;background:#fff5e5;margin:0;text-align:left"><a data-ventanas-return="1" href="index.html#como-funciona-el-mundo-6-o-primaria" style="display:inline-block;font:600 14px system-ui;color:#183f48;border:1px solid #9aada2;border-radius:5px;padding:8px 12px;text-decoration:none;background:#fffdf6">← Volver a la libreta</a></nav>
 <div class="shell">
 
   <header class="hero">
@@ -830,5 +830,5 @@ show((location.hash||'').replace('#','')||'intro',{push:false,scroll:false});
 window.addEventListener('hashchange',function(){show((location.hash||'').replace('#',''),{push:false})});
 })();
 </script>
-</body>
+<script id="ventanas-return-script">(()=>{const allowed=["como-funciona-el-mundo-6-o-primaria"],requested=new URLSearchParams(location.search).get("origen"),origin=allowed.includes(requested)?requested:allowed[0];document.querySelectorAll("a[data-ventanas-return]").forEach(a=>a.setAttribute("href","index.html#"+origin));})();</script></body>
 </html>
