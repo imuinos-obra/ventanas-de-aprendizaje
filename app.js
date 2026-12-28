@@ -120,8 +120,8 @@ pen:'<path d="M24 76l10-24 39-39 14 14-39 39z" fill="#edb845"/><path d="M24 76l-
 function icon(key){return '<svg class="icon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">'+(svg[key]||svg.book)+'</svg>'}
 let N={};const accent=(i)=>COLORS[i%COLORS.length],a=(id)=>'#'+encodeURIComponent(id);
 const reference={
-"lenguaje-aula":{"image":"aula-lenguaje.svg","areas":[[31,29,38,53.8]]},
-"emociones-aula":{"image":"aula-emociones.svg","areas":[[31,29,38,53.8]]},
+"lenguaje-aula":{"image":"aula-lenguaje-v2.webp","areas":[[13.038,21.467,22.967,31.881],[38.517,21.467,22.967,31.881],[63.995,21.467,22.967,31.881],[13.038,56.854,22.967,31.881],[38.517,56.854,22.967,31.881],[63.995,56.854,22.967,31.881]]},
+"emociones-aula":{"image":"aula-emociones-v2.webp","areas":[[13.038,21.467,22.967,31.881],[38.517,21.467,22.967,31.881],[63.995,21.467,22.967,31.881],[25.778,56.854,22.967,31.881],[51.256,56.854,22.967,31.881]]},
 "uit":{"image":"aula-uit-iconos-v3.webp","areas":[[12.9,21.5,22.7,33.0],[38.4,21.5,23.2,33.0],[64.2,21.5,22.9,33.0],[12.9,57,22.7,32.2],[38.4,57,23.2,32.2],[64.2,57,22.9,32.2]]},
 "quienes-somos":{"image":"estanteria-uit-cursos-v5.webp","areas":[[7.4,27,14.4,58.4],[22.4,27,13.6,58.4],[36.6,27,13.4,58.4],[50.6,27,13.6,58.4],[64.7,27,13.5,58.4],[78.8,27,13.9,58.4]],"uitTitle":true},
 "donde-nos-encontramos-en-el-tiempo-y-el-espacio":{"image":"estanteria-uit-cursos-v5.webp","areas":[[7.4,27,14.4,58.4],[22.4,27,13.6,58.4],[36.6,27,13.4,58.4],[50.6,27,13.6,58.4],[64.7,27,13.5,58.4],[78.8,27,13.9,58.4]],"uitTitle":true},
@@ -226,12 +226,12 @@ function native(n){
  return '<div class="native '+(reference[n.id]?'approved':'')+'">'+base+'</div>';
 }
 function render(){
- let id=decodeURIComponent(location.hash.slice(1)||'inicio');if(id==='lenguaje-expresion-oral')id='lenguaje-contar-historias';if(!N[id])id='inicio';let n=N[id];document.title=n.title+' · Ventanas de aprendizaje';back.style.display=n.parent?'':'none';back.href=a(n.parent||'inicio');stage.innerHTML=approved(n)+native(n);if(reference[n.id]){let t=document.createElement('button');t.className='mobile-toggle';t.textContent='Ver diseño horizontal';t.addEventListener('click',()=>{let on=stage.classList.toggle('horizontal');t.textContent=on?'Ver vista adaptada':'Ver diseño horizontal'});stage.prepend(t)}stage.classList.remove('horizontal');window.scrollTo(0,0);
+ let id=decodeURIComponent(location.hash.slice(1)||'inicio');if(id==='lenguaje'||id==='emociones')id+='-aula';if(id==='lenguaje-expresion-oral')id='lenguaje-contar-historias';if(!N[id])id='inicio';let n=N[id];document.title=n.title+' · Ventanas de aprendizaje';back.style.display=n.parent?'':'none';back.href=a(n.parent||'inicio');stage.innerHTML=approved(n)+native(n);if(reference[n.id]){let t=document.createElement('button');t.className='mobile-toggle';t.textContent='Ver diseño horizontal';t.addEventListener('click',()=>{let on=stage.classList.toggle('horizontal');t.textContent=on?'Ver vista adaptada':'Ver diseño horizontal'});stage.prepend(t)}stage.classList.remove('horizontal');window.scrollTo(0,0);
 }
 function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function search(){let q=norm(query.value).trim(),all=Object.values(N).flatMap(n=>n.resources),unique=[...new Map(all.map(r=>[r.title+'|'+r.section,r])).values()],match=unique.filter(r=>q.split(/\s+/).every(t=>norm(r.title+' '+r.section+' '+r.keywords).includes(t)));results.innerHTML='<p class="hits">'+match.length+' recursos</p>'+match.map(r=>resource(r,true)).join('')+(match.length?'':'<p>No hay resultados.</p>')}
 document.getElementById('searchBtn').addEventListener('click',()=>{dlg.showModal();query.focus();search()});query.addEventListener('input',search);window.addEventListener('hashchange',()=>{render();stage.focus({preventScroll:true})});
-fetch('estructura.json?v=60').then(r=>{if(!r.ok)throw Error('catalogo');return r.json()}).then(x=>{N=x;render()}).catch(()=>stage.innerHTML='<p>No se pudo cargar el catálogo. Vuelve a abrir la prueba.</p>');
+fetch('estructura.json?v=61').then(r=>{if(!r.ok)throw Error('catalogo');return r.json()}).then(x=>{N=x;render()}).catch(()=>stage.innerHTML='<p>No se pudo cargar el catálogo. Vuelve a abrir la prueba.</p>');
 
 // Presentation mode keeps every navigation control accessible.
 const fullBtn=document.getElementById('fullBtn');
