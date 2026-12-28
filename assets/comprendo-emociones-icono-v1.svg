@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="158" viewBox="0 0 260 158" fill="none">
+<rect width="260" height="158" rx="15" fill="#f8eedc"/>
+<g stroke="#0c3043" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- Alegría: mirada tranquila, sonrisa natural. -->
+<path d="M31 139v-10c0-15 13-27 30-29l12-2 12 2c17 2 30 14 30 29v10" fill="#95ad78"/>
+<path d="M63 92v13q11 13 22 0V92" fill="#f3c38c"/>
+<path d="M40 56C40 28 54 16 73 16s33 12 33 40v10c0 23-14 40-33 40S40 89 40 66z" fill="#f3c38c"/>
+<path d="M40 58C32 32 48 11 73 11c22 0 35 15 34 39-12-5-23-15-30-25-7 12-19 21-37 25z" fill="#0c3043"/>
+<path d="M52 56q6-3 12 0m18 0q6-3 12 0" />
+<path d="M55 65q3-4 6 0m24 0q3-4 6 0" />
+<path d="M73 69v8" stroke-width="2.5"/>
+<path d="M61 84q12 13 24 0" stroke-width="3.8"/>
+<!-- Preocupación: cejas interiores elevadas y boca tensa. -->
+<path d="M145 139v-10c0-15 13-27 30-29l12-2 12 2c17 2 30 14 30 29v10" fill="#6a9caa"/>
+<path d="M177 92v13q11 13 22 0V92" fill="#dca276"/>
+<path d="M154 57c0-27 14-41 33-41s33 14 33 41v9c0 23-14 40-33 40s-33-17-33-40z" fill="#dca276"/>
+<path d="M154 56c-4-10-4-25 5-34 7-8 17-11 28-11 19 0 33 13 34 35-9-2-15-6-21-13-7 8-20 13-33 13l-13 10z" fill="#413f3b"/>
+<path d="M166 58l12-5m18 0 12 5"/>
+<path d="M171 66v2m31-2v2" stroke-width="5"/>
+<path d="M187 72v8" stroke-width="2.5"/>
+<path d="M176 88q11-8 22 0" stroke-width="3.6"/>
+</g></svg>
