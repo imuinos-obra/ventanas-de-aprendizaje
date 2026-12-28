@@ -120,6 +120,8 @@ pen:'<path d="M24 76l10-24 39-39 14 14-39 39z" fill="#edb845"/><path d="M24 76l-
 function icon(key){return '<svg class="icon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">'+(svg[key]||svg.book)+'</svg>'}
 let N={};const accent=(i)=>COLORS[i%COLORS.length],a=(id)=>'#'+encodeURIComponent(id);
 const reference={
+"lenguaje-aula":{"image":"aula-lenguaje.svg","areas":[[31,29,38,53.8]]},
+"emociones-aula":{"image":"aula-emociones.svg","areas":[[31,29,38,53.8]]},
 "uit":{"image":"aula-uit-iconos-v3.webp","areas":[[12.9,21.5,22.7,33.0],[38.4,21.5,23.2,33.0],[64.2,21.5,22.9,33.0],[12.9,57,22.7,32.2],[38.4,57,23.2,32.2],[64.2,57,22.9,32.2]]},
 "quienes-somos":{"image":"estanteria-uit-cursos-v5.webp","areas":[[7.4,27,14.4,58.4],[22.4,27,13.6,58.4],[36.6,27,13.4,58.4],[50.6,27,13.6,58.4],[64.7,27,13.5,58.4],[78.8,27,13.9,58.4]],"uitTitle":true},
 "donde-nos-encontramos-en-el-tiempo-y-el-espacio":{"image":"estanteria-uit-cursos-v5.webp","areas":[[7.4,27,14.4,58.4],[22.4,27,13.6,58.4],[36.6,27,13.4,58.4],[50.6,27,13.6,58.4],[64.7,27,13.5,58.4],[78.8,27,13.9,58.4]],"uitTitle":true},
@@ -184,7 +186,7 @@ const goalText={
 function sceneOverlays(n){return (n.id==='letras-y-sonidos'?'<span class="icon-overlay sounds-overlay" aria-hidden="true">'+icon('phonemes')+'</span><span class="icon-overlay letters-overlay" aria-hidden="true">'+icon('grapheme')+'</span>':'')+(n.id==='lectura'?'<span class="icon-overlay fluency-overlay" aria-hidden="true">'+icon('readfluent')+'</span>':'')+(n.id==='numeros'?'<span class="icon-overlay place-overlay" aria-hidden="true">'+icon('placeNum')+'</span>':'')+(n.id==='calculo'?'<span class="icon-overlay mul-overlay" aria-hidden="true">'+icon('mulCalc')+'</span><span class="icon-overlay div-overlay" aria-hidden="true">'+icon('divCalc')+'</span><span class="icon-overlay mental-overlay" aria-hidden="true">'+icon('mentalCalc')+'</span>':'')+(n.id==='problemas'?'<span class="icon-overlay challenge-overlay" aria-hidden="true">'+icon('challengeProb')+'</span>':'')}
 function approved(n){
  const ref=reference[n.id];if(!ref)return '';
- let links=n.id==='atencion-atencion-selectiva'?[{title:'Radar visual · Interactivo',...gameLink(n.resources[0],n.resources[0].formats.Interactivo)}]:n.children.map(id=>({title:N[id].title,href:a(id)}));
+ let links=n.id==='atencion-atencion-selectiva'?[{title:'Radar visual · Interactivo',...gameLink(n.resources[0],n.resources[0].formats.Interactivo)}]:n.children.map(id=>({title:n.id.endsWith("-aula")&&n.children.length===1?"Abrir estantería: "+N[id].title:N[id].title,href:a(id)}));
  return '<section class="scene" aria-label="'+esc(n.title)+'"><h1 class="sr-only">'+esc(n.title)+'</h1><img src="assets/'+ref.image+'" alt="">'+(ref.uitTitle?'<div class="uit-shelf-title '+(n.title.length>35?'uit-long-title':'')+'" aria-hidden="true">'+esc(n.title.toUpperCase())+'</div>':'')+sceneOverlays(n)+links.map((l,i)=>'<a class="spot" aria-label="'+esc(l.title)+'" href="'+esc(l.href)+'" '+(l.external?'target="_blank" rel="noopener"':'')+' style="left:'+ref.areas[i][0]+'%;top:'+ref.areas[i][1]+'%;width:'+ref.areas[i][2]+'%;height:'+ref.areas[i][3]+'%"><span class="sr-only">'+esc(l.title)+'</span></a>').join('')+'</section>';
 }
 function heading(n,cls=''){return '<div class="heading '+cls+'"><h1>'+esc(n.title)+'</h1></div>'}
@@ -200,7 +202,7 @@ function uitMobile(n){
 }
 function matchingMobile(n){
 const ref=reference[n.id],isHome=n.id==='inicio',title=heading(n,n.type==='aula'?'aula-title':'shelf-title');
-return (isHome?'<img src="assets/escudo.webp" class="small-crest" alt="Colegio Obradoiro"><h1 class="mobile-home-title">'+esc(n.title)+'</h1>':title)+'<div class="matching-grid matching-'+n.type+'">'+n.children.map((id,i)=>{let [x,y,w,h]=ref.areas[i];if(isHome)h*=.84;const ratio=(1672*w)/(941*h);return '<a class="matching-tile" href="'+a(id)+'" aria-label="'+esc(N[id].title)+'"><span class="matching-crop" style="aspect-ratio:'+ratio.toFixed(5)+'"><span class="matching-image" style="width:'+(10000/w)+'%;height:'+(10000/h)+'%;left:'+(-100*x/w)+'%;top:'+(-100*y/h)+'%"><img src="assets/'+esc(ref.image)+'" alt="">'+sceneOverlays(n)+'</span></span><strong>'+esc(N[id].title)+'</strong></a>'}).join('')+'</div>';
+return (isHome?'<img src="assets/escudo.webp" class="small-crest" alt="Colegio Obradoiro"><h1 class="mobile-home-title">'+esc(n.title)+'</h1>':title)+'<div class="matching-grid matching-'+n.type+(n.type==='aula'&&n.children.length===1?' matching-single':'')+'">'+n.children.map((id,i)=>{let [x,y,w,h]=ref.areas[i];if(isHome)h*=.84;const ratio=(1672*w)/(941*h);return '<a class="matching-tile" href="'+a(id)+'" aria-label="'+esc(N[id].title)+'"><span class="matching-crop" style="aspect-ratio:'+ratio.toFixed(5)+'"><span class="matching-image" style="width:'+(10000/w)+'%;height:'+(10000/h)+'%;left:'+(-100*x/w)+'%;top:'+(-100*y/h)+'%"><img src="assets/'+esc(ref.image)+'" alt="">'+sceneOverlays(n)+'</span></span><strong>'+esc(N[id].title)+'</strong></a>'}).join('')+'</div>';
 }
 function native(n){
  let base='';if(n.id==='uit'||reference[n.id]?.uitTitle){base=uitMobile(n)}
@@ -229,7 +231,7 @@ function render(){
 function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function search(){let q=norm(query.value).trim(),all=Object.values(N).flatMap(n=>n.resources),unique=[...new Map(all.map(r=>[r.title+'|'+r.section,r])).values()],match=unique.filter(r=>q.split(/\s+/).every(t=>norm(r.title+' '+r.section+' '+r.keywords).includes(t)));results.innerHTML='<p class="hits">'+match.length+' recursos</p>'+match.map(r=>resource(r,true)).join('')+(match.length?'':'<p>No hay resultados.</p>')}
 document.getElementById('searchBtn').addEventListener('click',()=>{dlg.showModal();query.focus();search()});query.addEventListener('input',search);window.addEventListener('hashchange',()=>{render();stage.focus({preventScroll:true})});
-fetch('estructura.json?v=59').then(r=>{if(!r.ok)throw Error('catalogo');return r.json()}).then(x=>{N=x;render()}).catch(()=>stage.innerHTML='<p>No se pudo cargar el catálogo. Vuelve a abrir la prueba.</p>');
+fetch('estructura.json?v=60').then(r=>{if(!r.ok)throw Error('catalogo');return r.json()}).then(x=>{N=x;render()}).catch(()=>stage.innerHTML='<p>No se pudo cargar el catálogo. Vuelve a abrir la prueba.</p>');
 
 // Presentation mode keeps every navigation control accessible.
 const fullBtn=document.getElementById('fullBtn');

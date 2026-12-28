@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941">
+<defs>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" seed="12" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#442e1f" flood-opacity=".20"/></filter>
+ <pattern id="paper" width="180" height="180" patternUnits="userSpaceOnUse"><rect width="180" height="180" filter="url(#grain)" opacity=".095"/></pattern>
+</defs>
+<rect width="1672" height="941" fill="#faeddc"/>
+<rect width="1672" height="941" fill="url(#paper)"/>
+<text x="836" y="103" font-family="Arial, Helvetica, sans-serif" font-size="73" font-weight="800" letter-spacing="1.2" fill="#0c3043" text-anchor="middle">LENGUAJE Y COMUNICACIÓN</text>
+<rect x="55" y="168" width="1562" height="17" rx="8" fill="#deb87d" stroke="#bf9258" stroke-width="2"/>
+<rect x="81" y="201" width="1510" height="655" rx="28" fill="#dfbd87" stroke="#c69e64" stroke-width="3"/>
+<rect x="96" y="215" width="1480" height="625" rx="15" fill="#f3d9ac"/>
+<rect x="104" y="223" width="1464" height="610" rx="8" fill="#07575a" stroke="#153c3c" stroke-width="2"/>
+<rect x="104" y="223" width="1464" height="610" rx="8" fill="url(#paper)" opacity=".85"/>
+<rect x="520" y="279" width="636" height="506" rx="7" fill="#064447" opacity=".8"/><rect x="518" y="273" width="636" height="506" rx="7" fill="#fff3df" stroke="#e5d1af" stroke-width="2"/>
+<rect x="535" y="292" width="602" height="467" fill="url(#paper)" opacity=".75"/>
+<path d="M553 629V522a283 218 0 0 1 566 0v107Z" fill="#6a9caa"/>
+<path d="M553 629V522a283 218 0 0 1 566 0v107Z" fill="url(#paper)" opacity=".6"/>
+<g stroke="#0c3043" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<path d="M646 389h166q24 0 24 24v89q0 24-24 24h-65l-57 43 12-43h-56q-24 0-24-24v-89q0-24 24-24z" fill="#fff3df"/>
+<path d="M845 458h168q24 0 24 24v74q0 24-24 24h-38l11 39-55-39h-86q-24 0-24-24v-74q0-24 24-24z" fill="#e0b14c"/>
+<path d="M662 433h133m-133 36h99" fill="none"/>
+<path d="M861 501h131m-131 34h98" fill="none"/>
+</g>
+<text x="836" y="700" fill="#0c3043" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="43" letter-spacing="1" text-anchor="middle">ABRIR ESTANTERÍA</text>
+<path d="M808 730h50m-13-13 13 13-13 13" fill="none" stroke="#0c3043" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="790" y="257" width="92" height="27" rx="5" fill="#eac995" stroke="#c69b58" stroke-width="2"/>
+<rect x="56" y="832" width="1560" height="31" rx="6" fill="#dfba82" stroke="#bf9258" stroke-width="2"/>
+<rect x="58" y="834" width="1556" height="8" rx="4" fill="#f4d8ac"/>
+<rect x="1350" y="816" width="79" height="16" rx="8" fill="#fff2d6" stroke="#d3c09c"/><rect x="1443" y="816" width="69" height="16" rx="8" fill="#e0b14c" stroke="#c39b49"/>
+</svg>
