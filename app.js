@@ -190,6 +190,8 @@ const shelfPaper={
  'numeros':'#fcf2ee','calculo':'#fbf2ee','problemas':'#fdf2ea','logica-y-razonamiento':'#fdf2ec','geometria':'#fcf3ee','medida':'#fbf2ee','fracciones-y-decimales':'#fcf4ee','datos-y-probabilidad':'#fcf4f0'
 };
 function modernShelfTitle(n,ref){
+ if(n.id==='inicio')return '<div class="modern-home-title" aria-hidden="true"><span>VENTANAS DE APRENDIZAJE</span></div>';
+
  if(n.type!=='shelf')return '';
  const sz=n.title.length>35?' long':n.title.length>20?' medium':'';
  return '<div class="modern-shelf-title'+(ref.uitTitle?' clean':'')+sz+'" style="--shelf-paper:'+(shelfPaper[n.id]||'#fcf4f2')+'" aria-hidden="true"><span>'+esc(n.title.toUpperCase())+'</span></div>';
@@ -241,7 +243,7 @@ function render(){
 function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function search(){let q=norm(query.value).trim(),all=Object.values(N).flatMap(n=>n.resources),unique=[...new Map(all.map(r=>[r.title+'|'+r.section,r])).values()],match=unique.filter(r=>q.split(/\s+/).every(t=>norm(r.title+' '+r.section+' '+r.keywords).includes(t)));results.innerHTML='<p class="hits">'+match.length+' recursos</p>'+match.map(r=>resource(r,true)).join('')+(match.length?'':'<p>No hay resultados.</p>')}
 document.getElementById('searchBtn').addEventListener('click',()=>{dlg.showModal();query.focus();search()});query.addEventListener('input',search);window.addEventListener('hashchange',()=>{render();stage.focus({preventScroll:true})});
-fetch('estructura.json?v=65').then(r=>{if(!r.ok)throw Error('catalogo');return r.json()}).then(x=>{N=x;render()}).catch(()=>stage.innerHTML='<p>No se pudo cargar el catálogo. Vuelve a abrir la prueba.</p>');
+fetch('estructura.json?v=66').then(r=>{if(!r.ok)throw Error('catalogo');return r.json()}).then(x=>{N=x;render()}).catch(()=>stage.innerHTML='<p>No se pudo cargar el catálogo. Vuelve a abrir la prueba.</p>');
 
 // Presentation mode keeps every navigation control accessible.
 const fullBtn=document.getElementById('fullBtn');
