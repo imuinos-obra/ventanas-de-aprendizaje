@@ -237,13 +237,16 @@ function native(n){
  if(n.legacy)base+='<a class="legacy" href="'+esc(n.legacy)+'" target="_blank" rel="noopener">Ver versión actual de '+esc(n.title)+'</a>';
  return '<div class="native '+(reference[n.id]?'approved':'')+'">'+base+'</div>';
 }
+// Keep the visitor's explicit layout choice while navigating this tab.
+let horizontalView=false;
+try{horizontalView=sessionStorage.getItem('ventanas-horizontal')==='1'}catch{}
 function render(){
- let id=decodeURIComponent(location.hash.slice(1)||'inicio');if(id==='lenguaje'||id==='emociones')id+='-aula';if(id==='lenguaje-expresion-oral')id='lenguaje-contar-historias';if(!N[id])id='inicio';let n=N[id];document.title=n.title+' · Ventanas de aprendizaje';back.style.display=n.parent?'':'none';back.href=a(n.parent||'inicio');stage.innerHTML=approved(n)+native(n);if(reference[n.id]){let t=document.createElement('button');t.className='mobile-toggle';t.textContent='Ver diseño horizontal';t.addEventListener('click',()=>{let on=stage.classList.toggle('horizontal');t.textContent=on?'Ver vista adaptada':'Ver diseño horizontal'});stage.prepend(t)}stage.classList.remove('horizontal');window.scrollTo(0,0);
+ let id=decodeURIComponent(location.hash.slice(1)||'inicio');if(id==='lenguaje'||id==='emociones')id+='-aula';if(id==='lenguaje-expresion-oral')id='lenguaje-contar-historias';if(!N[id])id='inicio';let n=N[id];document.title=n.title+' · Ventanas de aprendizaje';back.style.display=n.parent?'':'none';back.href=a(n.parent||'inicio');stage.innerHTML=approved(n)+native(n);stage.classList.toggle('horizontal',Boolean(reference[n.id]&&horizontalView));if(reference[n.id]){let t=document.createElement('button');t.className='mobile-toggle';const syncToggle=()=>{t.textContent=horizontalView?'Ver vista adaptada':'Ver diseño horizontal';t.setAttribute('aria-pressed',String(horizontalView))};syncToggle();t.addEventListener('click',()=>{horizontalView=!horizontalView;try{sessionStorage.setItem('ventanas-horizontal',horizontalView?'1':'0')}catch{}stage.classList.toggle('horizontal',horizontalView);syncToggle()});stage.prepend(t)}window.scrollTo(0,0);
 }
 function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function search(){let q=norm(query.value).trim(),all=Object.values(N).flatMap(n=>n.resources),unique=[...new Map(all.map(r=>[r.title+'|'+r.section,r])).values()],match=unique.filter(r=>q.split(/\s+/).every(t=>norm(r.title+' '+r.section+' '+r.keywords).includes(t)));results.innerHTML='<p class="hits">'+match.length+' recursos</p>'+match.map(r=>resource(r,true)).join('')+(match.length?'':'<p>No hay resultados.</p>')}
 document.getElementById('searchBtn').addEventListener('click',()=>{dlg.showModal();query.focus();search()});query.addEventListener('input',search);window.addEventListener('hashchange',()=>{render();stage.focus({preventScroll:true})});
-fetch('estructura.json?v=67').then(r=>{if(!r.ok)throw Error('catalogo');return r.json()}).then(x=>{N=x;render()}).catch(()=>stage.innerHTML='<p>No se pudo cargar el catálogo. Vuelve a abrir la prueba.</p>');
+fetch('estructura.json?v=68').then(r=>{if(!r.ok)throw Error('catalogo');return r.json()}).then(x=>{N=x;render()}).catch(()=>stage.innerHTML='<p>No se pudo cargar el catálogo. Vuelve a abrir la prueba.</p>');
 
 // Presentation mode keeps every navigation control accessible.
 const fullBtn=document.getElementById('fullBtn');
