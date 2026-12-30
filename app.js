@@ -246,7 +246,7 @@ function render(){
 function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function search(){let q=norm(query.value).trim(),all=Object.values(N).flatMap(n=>n.resources),unique=[...new Map(all.map(r=>[r.title+'|'+r.section,r])).values()],match=unique.filter(r=>q.split(/\s+/).every(t=>norm(r.title+' '+r.section+' '+r.keywords).includes(t)));results.innerHTML='<p class="hits">'+match.length+' recursos</p>'+match.map(r=>resource(r,true)).join('')+(match.length?'':'<p>No hay resultados.</p>')}
 document.getElementById('searchBtn').addEventListener('click',()=>{dlg.showModal();query.focus();search()});query.addEventListener('input',search);window.addEventListener('hashchange',()=>{render();stage.focus({preventScroll:true})});
-fetch('estructura.json?v=69').then(r=>{if(!r.ok)throw Error('catalogo');return r.json()}).then(x=>{N=x;render()}).catch(()=>stage.innerHTML='<p>No se pudo cargar el catálogo. Vuelve a abrir la prueba.</p>');
+fetch('estructura.json?v=70').then(r=>{if(!r.ok)throw Error('catalogo');return r.json()}).then(x=>{N=x;render()}).catch(()=>stage.innerHTML='<p>No se pudo cargar el catálogo. Vuelve a abrir la prueba.</p>');
 
 // Presentation mode keeps every navigation control accessible.
 const fullBtn=document.getElementById('fullBtn');
