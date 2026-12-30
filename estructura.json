@@ -1072,8 +1072,177 @@
     "type": "notebook",
     "parent": "calculo",
     "children": [],
-    "resources": [],
-    "icon": "mentalCalc"
+    "resources": [
+      {
+        "title": "Completo el 10",
+        "topic": "Nivel 1 · Construyo números",
+        "section": "Matemáticas · Cálculo mental · Nivel 1 · Construyo números",
+        "keywords": "cálculo mental estrategias Completo el 10",
+        "formats": {
+          "Interactivo": "recursos/matematicas/calculo-mental-blu.html?v=72&nivel=1&estrategia=1",
+          "Aprendo · pág. 3": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=3",
+          "Practico · pág. 4": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=4",
+          "Cuaderno completo · Índice": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=2"
+        }
+      },
+      {
+        "title": "Los dobles",
+        "topic": "Nivel 1 · Construyo números",
+        "section": "Matemáticas · Cálculo mental · Nivel 1 · Construyo números",
+        "keywords": "cálculo mental estrategias Los dobles",
+        "formats": {
+          "Interactivo": "recursos/matematicas/calculo-mental-blu.html?v=72&nivel=1&estrategia=2",
+          "Aprendo · pág. 5": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=5",
+          "Practico · pág. 6": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=6"
+        }
+      },
+      {
+        "title": "Casi dobles",
+        "topic": "Nivel 1 · Construyo números",
+        "section": "Matemáticas · Cálculo mental · Nivel 1 · Construyo números",
+        "keywords": "cálculo mental estrategias Casi dobles",
+        "formats": {
+          "Interactivo": "recursos/matematicas/calculo-mental-blu.html?v=72&nivel=1&estrategia=3",
+          "Aprendo · pág. 7": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=7",
+          "Practico · pág. 8": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=8"
+        }
+      },
+      {
+        "title": "Salto hasta 10",
+        "topic": "Nivel 1 · Construyo números",
+        "section": "Matemáticas · Cálculo mental · Nivel 1 · Construyo números",
+        "keywords": "cálculo mental estrategias Salto hasta 10",
+        "formats": {
+          "Interactivo": "recursos/matematicas/calculo-mental-blu.html?v=72&nivel=1&estrategia=4",
+          "Aprendo · pág. 9": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=9",
+          "Practico · pág. 10": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=10"
+        }
+      },
+      {
+        "title": "Reto mezclado",
+        "topic": "Nivel 1 · Construyo números",
+        "section": "Matemáticas · Cálculo mental · Nivel 1 · Construyo números",
+        "keywords": "cálculo mental estrategias Reto mezclado",
+        "formats": {
+          "Interactivo": "recursos/matematicas/calculo-mental-blu.html?v=72&nivel=1&estrategia=5",
+          "En papel · pág. 27": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=27"
+        }
+      },
+      {
+        "title": "Resto pasando por 10",
+        "topic": "Nivel 2 · Calculo con soltura",
+        "section": "Matemáticas · Cálculo mental · Nivel 2 · Calculo con soltura",
+        "keywords": "cálculo mental estrategias Resto pasando por 10",
+        "formats": {
+          "Interactivo": "recursos/matematicas/calculo-mental-blu.html?v=72&nivel=2&estrategia=1",
+          "Aprendo · pág. 11": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=11",
+          "Practico · pág. 12": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=12"
+        }
+      },
+      {
+        "title": "Sumo 9 o 19",
+        "topic": "Nivel 2 · Calculo con soltura",
+        "section": "Matemáticas · Cálculo mental · Nivel 2 · Calculo con soltura",
+        "keywords": "cálculo mental estrategias Sumo 9 o 19",
+        "formats": {
+          "Interactivo": "recursos/matematicas/calculo-mental-blu.html?v=72&nivel=2&estrategia=2",
+          "Aprendo · pág. 13": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=13",
+          "Practico · pág. 14": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=14"
+        }
+      },
+      {
+        "title": "Resto 9 o 19",
+        "topic": "Nivel 2 · Calculo con soltura",
+        "section": "Matemáticas · Cálculo mental · Nivel 2 · Calculo con soltura",
+        "keywords": "cálculo mental estrategias Resto 9 o 19",
+        "formats": {
+          "Interactivo": "recursos/matematicas/calculo-mental-blu.html?v=72&nivel=2&estrategia=3",
+          "Aprendo · pág. 15": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=15",
+          "Practico · pág. 16": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=16"
+        }
+      },
+      {
+        "title": "Decenas y unidades",
+        "topic": "Nivel 2 · Calculo con soltura",
+        "section": "Matemáticas · Cálculo mental · Nivel 2 · Calculo con soltura",
+        "keywords": "cálculo mental estrategias Decenas y unidades",
+        "formats": {
+          "Interactivo": "recursos/matematicas/calculo-mental-blu.html?v=72&nivel=2&estrategia=4",
+          "Aprendo · pág. 17": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=17",
+          "Practico · pág. 18": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=18"
+        }
+      },
+      {
+        "title": "Reto mezclado",
+        "topic": "Nivel 2 · Calculo con soltura",
+        "section": "Matemáticas · Cálculo mental · Nivel 2 · Calculo con soltura",
+        "keywords": "cálculo mental estrategias Reto mezclado",
+        "formats": {
+          "Interactivo": "recursos/matematicas/calculo-mental-blu.html?v=72&nivel=2&estrategia=5",
+          "En papel · pág. 28": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=28"
+        }
+      },
+      {
+        "title": "Compenso una suma",
+        "topic": "Nivel 3 · Elijo atajos",
+        "section": "Matemáticas · Cálculo mental · Nivel 3 · Elijo atajos",
+        "keywords": "cálculo mental estrategias Compenso una suma",
+        "formats": {
+          "Interactivo": "recursos/matematicas/calculo-mental-blu.html?v=72&nivel=3&estrategia=1",
+          "Aprendo · pág. 19": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=19",
+          "Practico · pág. 20": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=20"
+        }
+      },
+      {
+        "title": "Compenso una resta",
+        "topic": "Nivel 3 · Elijo atajos",
+        "section": "Matemáticas · Cálculo mental · Nivel 3 · Elijo atajos",
+        "keywords": "cálculo mental estrategias Compenso una resta",
+        "formats": {
+          "Interactivo": "recursos/matematicas/calculo-mental-blu.html?v=72&nivel=3&estrategia=2",
+          "Aprendo · pág. 21": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=21",
+          "Practico · pág. 22": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=22"
+        }
+      },
+      {
+        "title": "Multiplico por 5",
+        "topic": "Nivel 3 · Elijo atajos",
+        "section": "Matemáticas · Cálculo mental · Nivel 3 · Elijo atajos",
+        "keywords": "cálculo mental estrategias Multiplico por 5",
+        "formats": {
+          "Interactivo": "recursos/matematicas/calculo-mental-blu.html?v=72&nivel=3&estrategia=3",
+          "Aprendo · pág. 23": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=23",
+          "Practico · pág. 24": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=24"
+        }
+      },
+      {
+        "title": "Multiplico por 9",
+        "topic": "Nivel 3 · Elijo atajos",
+        "section": "Matemáticas · Cálculo mental · Nivel 3 · Elijo atajos",
+        "keywords": "cálculo mental estrategias Multiplico por 9",
+        "formats": {
+          "Interactivo": "recursos/matematicas/calculo-mental-blu.html?v=72&nivel=3&estrategia=4",
+          "Aprendo · pág. 25": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=25",
+          "Practico · pág. 26": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=26"
+        }
+      },
+      {
+        "title": "Reto mezclado",
+        "topic": "Nivel 3 · Elijo atajos",
+        "section": "Matemáticas · Cálculo mental · Nivel 3 · Elijo atajos",
+        "keywords": "cálculo mental estrategias Reto mezclado",
+        "formats": {
+          "Interactivo": "recursos/matematicas/calculo-mental-blu.html?v=72&nivel=3&estrategia=5",
+          "En papel · pág. 29": "recursos/matematicas/calculo-mental-aprendo-y-practico.pdf#page=29"
+        }
+      }
+    ],
+    "icon": "mentalCalc",
+    "topics": [
+      "Nivel 1 · Construyo números",
+      "Nivel 2 · Calculo con soltura",
+      "Nivel 3 · Elijo atajos"
+    ]
   },
   "calculo-operaciones-combinadas": {
     "id": "calculo-operaciones-combinadas",
