@@ -72,7 +72,7 @@ img{object-fit:contain;object-position:center;max-width:100%}
   <div><span class="badge">5º–6º PRIMARIA · APOYO VISUAL PROGRESIVO</span><h1>Fracciones</h1><p>Comprende con dibujos claros, practica con menos ayuda y termina resolviendo sin apoyo visual.</p></div>
   <img class="logo" data-img="logo" alt="Escudo Colegio Obradoiro">
 </header>
-<a class="return-site" href="https://imuinos-obra.github.io/ventanas-de-aprendizaje/#fracciones-y-decimales-comprendemos-las-fracciones">← Volver a Ventanas</a>
+<a class="return-site" href="https://imuinos-obra.github.io/ventanas-de-aprendizaje/?v=71#fracciones-y-decimales-comprendemos-las-fracciones">← Volver a Ventanas</a>
 
 <nav class="tabs">
   <button class="tab on" data-tab="intro">1 · ¿Qué es?</button>
@@ -411,7 +411,7 @@ $('#backStart').onclick=()=>{$$('.tab').find(b=>b.dataset.tab==='intro').onclick
  const q=new URLSearchParams(location.search);
  const allowed=new Set(['fracciones-y-decimales-comprendemos-las-fracciones','fracciones-y-decimales-comparamos-fracciones','fracciones-y-decimales-operamos-con-fracciones','fracciones-y-decimales-numeros-decimales','fracciones-y-decimales-fracciones-decimales-y-porcentajes','medida-dinero']);
  const origin=q.get('origen');
- if(allowed.has(origin))document.querySelector('.return-site').href='https://imuinos-obra.github.io/ventanas-de-aprendizaje/#'+origin;
+ if(allowed.has(origin))document.querySelector('.return-site').href='https://imuinos-obra.github.io/ventanas-de-aprendizaje/?v=71#'+origin;
  const tab=q.get('bloque');
  const button=Array.from(document.querySelectorAll('.tab')).find(b=>b.dataset.tab===tab);
  if(button)button.click();

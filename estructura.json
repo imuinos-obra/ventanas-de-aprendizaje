@@ -1365,7 +1365,7 @@
         "section": "Matemáticas · Medida · Dinero",
         "keywords": "fracciones dinero euros descuento porcentajes precio final",
         "formats": {
-          "Interactivo": "recursos/matematicas/fracciones-paso-a-paso.html?v=70&bloque=game",
+          "Interactivo": "recursos/matematicas/fracciones-paso-a-paso.html?v=71&bloque=game",
           "En papel · págs. 69–70": "recursos/matematicas/fracciones-aprendo-y-practico.pdf#page=69"
         }
       }
@@ -1408,7 +1408,7 @@
         "section": "Matemáticas · Fracciones y decimales · Comprendemos las fracciones",
         "keywords": "entero partes iguales mitad tercio cuarto numerador denominador representación recta numérica fracciones",
         "formats": {
-          "Interactivo": "recursos/matematicas/fracciones-paso-a-paso.html?v=70&bloque=intro",
+          "Interactivo": "recursos/matematicas/fracciones-paso-a-paso.html?v=71&bloque=intro",
           "En papel · págs. 3–20": "recursos/matematicas/fracciones-aprendo-y-practico.pdf#page=3",
           "Cuaderno completo · Índice": "recursos/matematicas/fracciones-aprendo-y-practico.pdf"
         }
@@ -1428,7 +1428,7 @@
         "section": "Matemáticas · Fracciones y decimales · Comparamos fracciones",
         "keywords": "fracciones equivalentes simplificar comparar numerador denominador común equivalencia comparación",
         "formats": {
-          "Interactivo": "recursos/matematicas/fracciones-paso-a-paso.html?v=70&bloque=cmp",
+          "Interactivo": "recursos/matematicas/fracciones-paso-a-paso.html?v=71&bloque=cmp",
           "En papel · págs. 21–36": "recursos/matematicas/fracciones-aprendo-y-practico.pdf#page=21"
         }
       }
@@ -1447,7 +1447,7 @@
         "section": "Matemáticas · Fracciones y decimales · Operamos con fracciones",
         "keywords": "sumar restar fracciones de una cantidad operaciones denominador común",
         "formats": {
-          "Interactivo": "recursos/matematicas/fracciones-paso-a-paso.html?v=70&bloque=op",
+          "Interactivo": "recursos/matematicas/fracciones-paso-a-paso.html?v=71&bloque=op",
           "En papel · págs. 37–52": "recursos/matematicas/fracciones-aprendo-y-practico.pdf#page=37",
           "Problemas · págs. 75–76": "recursos/matematicas/fracciones-aprendo-y-practico.pdf#page=75"
         }
@@ -1467,7 +1467,7 @@
         "section": "Matemáticas · Fracciones y decimales · Números decimales",
         "keywords": "décimas centésimas decimales fracciones",
         "formats": {
-          "Interactivo": "recursos/matematicas/fracciones-paso-a-paso.html?v=70&bloque=fdp",
+          "Interactivo": "recursos/matematicas/fracciones-paso-a-paso.html?v=71&bloque=fdp",
           "En papel · págs. 53–56": "recursos/matematicas/fracciones-aprendo-y-practico.pdf#page=53"
         }
       }
@@ -1486,7 +1486,7 @@
         "section": "Matemáticas · Fracciones y decimales · Fracciones, decimales y porcentajes",
         "keywords": "equivalentes porcentaje descuentos mitad cuarto décimas centésimas",
         "formats": {
-          "Interactivo": "recursos/matematicas/fracciones-paso-a-paso.html?v=70&bloque=fdp",
+          "Interactivo": "recursos/matematicas/fracciones-paso-a-paso.html?v=71&bloque=fdp",
           "En papel · págs. 57–70": "recursos/matematicas/fracciones-aprendo-y-practico.pdf#page=57"
         }
       }
