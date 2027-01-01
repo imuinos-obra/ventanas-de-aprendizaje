@@ -246,7 +246,7 @@ function render(){
 function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 function search(){let q=norm(query.value).trim(),all=Object.values(N).flatMap(n=>n.resources),unique=[...new Map(all.map(r=>[r.title+'|'+r.section,r])).values()],match=unique.filter(r=>q.split(/\s+/).every(t=>norm(r.title+' '+r.section+' '+r.keywords).includes(t)));results.innerHTML='<p class="hits">'+match.length+' recursos</p>'+match.map(r=>resource(r,true)).join('')+(match.length?'':'<p>No hay resultados.</p>')}
 document.getElementById('searchBtn').addEventListener('click',()=>{dlg.showModal();query.focus();search()});query.addEventListener('input',search);window.addEventListener('hashchange',()=>{render();stage.focus({preventScroll:true})});
-fetch('estructura.json?v=72').then(r=>{if(!r.ok)throw Error('catalogo');return r.json()}).then(x=>{N=x;render()}).catch(()=>stage.innerHTML='<p>No se pudo cargar el catálogo. Vuelve a abrir la prueba.</p>');
+fetch('estructura.json?v=73').then(r=>{if(!r.ok)throw Error('catalogo');return r.json()}).then(x=>{N=x;render()}).catch(()=>stage.innerHTML='<p>No se pudo cargar el catálogo. Vuelve a abrir la prueba.</p>');
 
 // Presentation mode keeps every navigation control accessible.
 const fullBtn=document.getElementById('fullBtn');
@@ -259,3 +259,4 @@ async function toggleFull(){
  catch{fallbackFull=true;displayFull(true);}
 }
 fullBtn.addEventListener('click',toggleFull);document.addEventListener('fullscreenchange',()=>displayFull(Boolean(document.fullscreenElement)||fallbackFull));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fallbackFull){fallbackFull=false;displayFull(false);}});
+

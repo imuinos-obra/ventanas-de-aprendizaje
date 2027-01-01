@@ -975,7 +975,28 @@
     "type": "notebook",
     "parent": "numeros",
     "children": [],
-    "resources": [],
+    "resources": [
+      {
+        "title": "La estación de los vehículos · juego interactivo",
+        "section": "Matemáticas · Números · Valor posicional",
+        "keywords": "valor posicional unidades decenas centenas agrupar canjear intercambiar vehículos coche autobús avión representar números",
+        "formats": {
+          "Interactivo": "recursos/matematicas/la-estacion-de-los-vehiculos.html?v=73"
+        }
+      },
+      {
+        "title": "La estación de los vehículos · Aprendo y practico",
+        "section": "Matemáticas · Números · Valor posicional",
+        "keywords": "valor posicional unidades decenas centenas agrupación diez composición descomposición reforzar canjes papel",
+        "formats": {
+          "Cuaderno completo · 13 págs.": "recursos/matematicas/la-estacion-de-los-vehiculos-aprendo-y-practico.pdf",
+          "Unidades y decenas · págs. 2–5": "recursos/matematicas/la-estacion-de-los-vehiculos-aprendo-y-practico.pdf#page=2",
+          "Decenas y centenas · págs. 6–7": "recursos/matematicas/la-estacion-de-los-vehiculos-aprendo-y-practico.pdf#page=6",
+          "Leemos y construimos · págs. 8–11": "recursos/matematicas/la-estacion-de-los-vehiculos-aprendo-y-practico.pdf#page=8",
+          "Deshacemos el canje · págs. 12–13": "recursos/matematicas/la-estacion-de-los-vehiculos-aprendo-y-practico.pdf#page=12"
+        }
+      }
+    ],
     "icon": "placeNum"
   },
   "numeros-componemos-y-descomponemos": {
@@ -2259,3 +2280,4 @@
     "icon": "faces"
   }
 }
+
